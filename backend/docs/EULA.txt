@@ -1,0 +1,12 @@
+
+CAT CHAT - END USER LICENSE AGREEMENT (EULA)
+
+By using this software, you agree to the following terms:
+- You will not attempt to reverse engineer, modify, or redistribute any part of this application.
+- You will not use this system to create, run, or distribute harmful, illegal, or destructive code or prompts.
+- You agree that this tool is for personal and lawful use only, and does not constitute medical, legal, or financial advice.
+- CAT CHAT, its developers, and affiliates are not responsible for user-generated content or the results of executing third-party plugins or scripts.
+
+Violation of these terms may result in termination of access, data logging, and potential legal action.
+
+For support, contact: support@cat.chat

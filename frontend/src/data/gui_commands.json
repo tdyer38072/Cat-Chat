@@ -1,0 +1,157 @@
+{
+  "open_api": {
+    "description": "Load api view",
+    "component": "api",
+    "prompt": "#gui: load api view"
+  },
+  "open_app": {
+    "description": "Load App view",
+    "component": "App",
+    "prompt": "#gui: load App view"
+  },
+  "open_chatbubble": {
+    "description": "Load ChatBubble view",
+    "component": "ChatBubble",
+    "prompt": "#gui: load ChatBubble view"
+  },
+  "open_chatinput": {
+    "description": "Load ChatInput view",
+    "component": "ChatInput",
+    "prompt": "#gui: load ChatInput view"
+  },
+  "open_config": {
+    "description": "Load config view",
+    "component": "config",
+    "prompt": "#gui: load config view"
+  },
+  "open_crypto": {
+    "description": "Load crypto view",
+    "component": "crypto",
+    "prompt": "#gui: load crypto view"
+  },
+  "open_drive": {
+    "description": "Load drive view",
+    "component": "drive",
+    "prompt": "#gui: load drive view"
+  },
+  "open_drivebrowser": {
+    "description": "Load DriveBrowser view",
+    "component": "DriveBrowser",
+    "prompt": "#gui: load DriveBrowser view"
+  },
+  "open_driveuploader": {
+    "description": "Load DriveUploader view",
+    "component": "DriveUploader",
+    "prompt": "#gui: load DriveUploader view"
+  },
+  "open_drive_oauth": {
+    "description": "Load drive_oauth view",
+    "component": "drive_oauth",
+    "prompt": "#gui: load drive_oauth view"
+  },
+  "open_embed": {
+    "description": "Load embed view",
+    "component": "embed",
+    "prompt": "#gui: load embed view"
+  },
+  "open_firelanemodal": {
+    "description": "Load FireLaneModal view",
+    "component": "FireLaneModal",
+    "prompt": "#gui: load FireLaneModal view"
+  },
+  "open_index": {
+    "description": "Load index view",
+    "component": "index",
+    "prompt": "#gui: load index view"
+  },
+  "open_memorymanager": {
+    "description": "Load MemoryManager view",
+    "component": "MemoryManager",
+    "prompt": "#gui: load MemoryManager view"
+  },
+  "open_memorymodal": {
+    "description": "Load MemoryModal view",
+    "component": "MemoryModal",
+    "prompt": "#gui: load MemoryModal view"
+  },
+  "open_memorypanel": {
+    "description": "Load MemoryPanel view",
+    "component": "MemoryPanel",
+    "prompt": "#gui: load MemoryPanel view"
+  },
+  "open_personaswitcher": {
+    "description": "Load PersonaSwitcher view",
+    "component": "PersonaSwitcher",
+    "prompt": "#gui: load PersonaSwitcher view"
+  },
+  "open_pluginrunner": {
+    "description": "Load PluginRunner view",
+    "component": "PluginRunner",
+    "prompt": "#gui: load PluginRunner view"
+  },
+  "open_retrieval": {
+    "description": "Load retrieval view",
+    "component": "retrieval",
+    "prompt": "#gui: load retrieval view"
+  },
+  "open_settingspanel": {
+    "description": "Load SettingsPanel view",
+    "component": "SettingsPanel",
+    "prompt": "#gui: load SettingsPanel view"
+  },
+  "open_usechatmemory": {
+    "description": "Load useChatMemory view",
+    "component": "useChatMemory",
+    "prompt": "#gui: load useChatMemory view"
+  },
+  "open_usememory": {
+    "description": "Load useMemory view",
+    "component": "useMemory",
+    "prompt": "#gui: load useMemory view"
+  },
+  "open_usewhisper": {
+    "description": "Load useWhisper view",
+    "component": "useWhisper",
+    "prompt": "#gui: load useWhisper view"
+  },
+  "open_whisper_daemon": {
+    "description": "Load whisper_daemon view",
+    "component": "whisper_daemon",
+    "prompt": "#gui: load whisper_daemon view"
+  },
+  "open_laneoutputmodal": {
+    "description": "Load LaneOutputModal view",
+    "component": "LaneOutputModal",
+    "prompt": "#gui: load LaneOutputModal view"
+  },
+  "open_pluginprofilepanel": {
+    "description": "Load PluginProfilePanel view",
+    "component": "PluginProfilePanel",
+    "prompt": "#gui: load PluginProfilePanel view"
+  },
+  "open_pluginsettings": {
+    "description": "Load PluginSettings view",
+    "component": "PluginSettings",
+    "prompt": "#gui: load PluginSettings view"
+  },
+  "open_rightsidebar": {
+    "description": "Load RightSidebar view",
+    "component": "RightSidebar",
+    "prompt": "#gui: load RightSidebar view"
+  },
+  "open_main": {
+    "description": "Load main view",
+    "component": "main",
+    "prompt": "#gui: load main view"
+  },
+  "open_preload": {
+    "description": "Load preload view",
+    "component": "preload",
+    "prompt": "#gui: load preload view"
+  },
+  "open_lane_runner": {
+    "description": "Load lane_runner view",
+    "component": "lane_runner",
+    "prompt": "#gui: load lane_runner view"
+  }
+}

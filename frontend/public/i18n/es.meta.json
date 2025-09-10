@@ -1,0 +1,22 @@
+{
+  "status": "needs_review",
+  "completion": 95,
+  "last_updated": "2025-01-01",
+  "reviewers": [],
+  "notes": "Need native Spanish speaker review for cultural context",
+  "cultural_adaptations": [
+    "Use formal 'usted' vs informal 'tú' - currently using neutral forms",
+    "Spanish from Spain vs Latin America - need regional variants"
+  ],
+  "technical_terms": {
+    "CAT CHAT": "Keep as brand name",
+    "FireLane": "Keep as 'FireLane' or translate to 'Carril de Fuego'?",
+    "plugin": "Use 'complemento' or 'plugin'?",
+    "API": "Keep as 'API' or use 'Interfaz de programación'?"
+  },
+  "issues": [
+    "Chat vs conversación - need consistency check",
+    "Settings vs Configuración vs Ajustes - standardize",
+    "Backend terminology - keep technical or translate?"
+  ]
+}

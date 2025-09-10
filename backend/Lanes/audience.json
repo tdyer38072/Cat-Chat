@@ -1,0 +1,1 @@
+{"name": "Audience Builder", "steps": [{"tool": "openai", "input": "Generate ideal user personas"}, {"tool": "openai", "input": "Write outreach copy for {memory.persona}"}]}

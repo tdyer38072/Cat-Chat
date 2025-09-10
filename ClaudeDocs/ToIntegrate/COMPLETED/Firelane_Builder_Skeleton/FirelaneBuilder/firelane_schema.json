@@ -1,0 +1,1 @@
+{'name': 'string', 'description': 'string', 'steps': [{'plugin': 'string', 'inputs': {'key': 'value'}, 'outputs': {'key': 'value'}}]}

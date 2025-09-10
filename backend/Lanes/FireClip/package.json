@@ -1,0 +1,32 @@
+{
+  "name": "fireclip",
+  "version": "1.0.0",
+  "description": "FireClip Video Generator",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder",
+    "start": "electron ."
+  },
+  "build": {
+    "appId": "com.lookahcat.fireclip",
+    "productName": "FireClip",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "electron": "^27.0.0"
+  },
+  "devDependencies": {
+    "vite": "^4.5.0",
+    "electron-builder": "^24.3.0"
+  }
+}

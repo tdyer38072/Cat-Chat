@@ -1,0 +1,31 @@
+// === bot_registry.json ===
+// 📁 Purpose: Bot registry and validation metadata
+
+{
+  "bots": {
+    "project_rebuilder": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "frontend_relinker": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "gui_cleaner": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "gui_command_mapper": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "agent_trigger_bot": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "fireclip_bot": {
+      "enabled": true,
+      "last_triggered": null
+    }
+  }
+}

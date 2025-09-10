@@ -1,0 +1,84 @@
+# 🧠 CAT CHAT — LEGAL & UX DISCLOSURE CHECKLIST (POPUPS + REMINDERS)
+
+This file includes all recommended UI disclosures, modals, and tooltips that should be shown to the user across the CAT CHAT ecosystem.
+
+---
+
+## 🔌 Plugin Consent
+
+**When user activates a plugin (Claude, OpenAI, Whisper, etc):**
+
+- ✅ Show modal:
+  > "This plugin runs on your own API key and may connect to third-party systems. We do not store your keys or plugin output."
+
+- ✅ Include checkbox: `[ ] I understand and want to proceed`
+
+---
+
+## 🧠 Personal Memory Toggle
+
+**When enabling Personal Memory:**
+
+- ✅ Tooltip:
+  > "When ON, your preferences and persona traits will be saved across sessions. This data is stored locally or to your Drive — never hosted."
+
+---
+
+## 🔒 Claude Cloud Acceleration Consent
+
+**If Claude or server-based summary is triggered:**
+
+- ✅ Modal:
+  > "Do you want to allow CAT CHAT to temporarily decrypt your memory for summarization? No data will be stored. Session-only. Default: OFF."
+
+---
+
+## 🗑️ Delete Memory
+
+**When user clicks 'Delete Personal Memory':**
+
+- ✅ Confirmation:
+  > "Are you sure you want to erase your saved memory and preferences? This cannot be undone."
+
+---
+
+## 🎤 Voice (Whisper Mode)
+
+**When enabling wake-word detection:**
+
+- ✅ Tooltip:
+  > "Wake word detection ('Hey Cat') is processed locally. Nothing is recorded or uploaded."
+
+- ✅ Pop-up if enabled for the first time:
+  > "Voice assistant is now listening for 'Hey Cat'. You can disable this at any time from the Settings panel."
+
+---
+
+## 🛍️ Marketplace + Affiliate Disclosure
+
+**Any time a Firelane or Plugin is purchased or clicked:**
+
+- ✅ Footer or tooltip:
+  > "This listing may contain affiliate links. We may receive compensation if you choose to buy."
+
+---
+
+## 💬 Campfire Community
+
+**When posting in Campfire (private community):**
+
+- ✅ Reminder above post box:
+  > "This community is private, monitored, and subject to GuardianBot moderation. Please post respectfully. Logs are encrypted."
+
+---
+
+## 🧠 Summary
+
+These UX reminders ensure:
+
+- Legal coverage
+- Clear privacy boundaries
+- Proactive consent
+- Better user trust
+
+All of them should be hardcoded or toggled as tooltips, modals, banners, or inline copy as appropriate.

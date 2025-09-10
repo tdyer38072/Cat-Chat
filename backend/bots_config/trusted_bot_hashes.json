@@ -1,0 +1,8 @@
+// === trusted_bot_hashes.json ===
+// 📁 Purpose: Bot registry and validation metadata
+
+{
+  "captionzer_super.py": "SHA256:abc123fakehashvalueforbotfile",
+  "fireclip_bot.py": "SHA256:def456anotherfakehash",
+  "project_rebuilder.py": "SHA256:ghi789morehashinghere"
+}

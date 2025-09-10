@@ -1,0 +1,42 @@
+// === fireplace_drops.json ===
+// 📁 Frontend Vault Display Config
+// 🔥 Controls Firelane/Plugin pack previews, pricing, tier access
+
+[
+  {
+    "id": "fireclip_ad_bot",
+    "type": "firelane",
+    "name": "Fireclip Ad Bot",
+    "description": "Auto-generate 15-second video ads with text overlay and music.",
+    "tier": "pro",
+    "price": "included",
+    "plugin_deps": [
+      "elevenlabs",
+      "gpt",
+      "fireclip"
+    ],
+    "preview_url": "https://yourstore.com/previews/fireclip_ad_bot.png"
+  },
+  {
+    "id": "captionzer_premium",
+    "type": "plugin",
+    "name": "Captionzer Premium",
+    "description": "Smart captions for social videos with styles and emoji packs.",
+    "tier": "agency",
+    "price": "$9",
+    "plugin_deps": [],
+    "preview_url": "https://yourstore.com/previews/captionzer_premium.png"
+  },
+  {
+    "id": "ai_intro_script_bot",
+    "type": "firelane",
+    "name": "AI Intro Script Bot",
+    "description": "Write viral hooks and intro scripts for YouTube shorts and reels.",
+    "tier": "pro",
+    "price": "included",
+    "plugin_deps": [
+      "gpt"
+    ],
+    "preview_url": "https://yourstore.com/previews/ai_intro_script_bot.png"
+  }
+]

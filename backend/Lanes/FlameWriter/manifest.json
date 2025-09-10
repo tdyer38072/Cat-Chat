@@ -1,0 +1,12 @@
+{
+  "id": "whisperwriter_lane",
+  "title": "WhisperWriter \u2013 AI Content Lane",
+  "tagline": "Create peaceful, beautiful writing from prompts.",
+  "category": "Writing",
+  "author": "CAT CHAT / FireKit",
+  "version": "1.0.0",
+  "resale_rights": "commercial",
+  "dependencies": [
+    "flamewriter_plugin"
+  ]
+}

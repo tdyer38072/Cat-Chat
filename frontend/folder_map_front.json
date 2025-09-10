@@ -1,0 +1,187 @@
+{
+  "frontend": {
+    "🗃️ BUILT FILES": [
+      "dist/index.html - Main HTML entry point",
+      "dist/assets/ - Compiled CSS, JS, and image assets",
+      "dist/config/ - Production configuration files",
+      "dist/i18n/ - Internationalization resources"
+    ],
+    "📝 SOURCE CODE": [
+      "src/App.jsx - Main React application component",
+      "src/main.jsx - Vite entry point and React DOM rendering",
+      "src/index.jsx - Secondary index component",
+      "src/config.js - Frontend configuration management",
+      "src/styles.css - Global styles and CSS variables",
+      "src/wake-up-integration.js - Wake-up integration logic"
+    ],
+    "🧩 COMPONENTS": [
+      "src/components/AdminDashboard.jsx - Administrative dashboard interface",
+      "src/components/AffiliateDisclosureTooltip.jsx - Affiliate link disclosure widget",
+      "src/components/AgentControlPanel.jsx - Agent management interface",
+      "src/components/BrainDashboard.jsx - Brain system monitoring (deprecated)",
+      "src/components/BrainStatusIndicator.jsx - Brain status display (deprecated)",
+      "src/components/Button.jsx - Reusable button component",
+      "src/components/CampfireBotWidget.jsx - Campfire bot integration",
+      "src/components/CampfireBrowser.jsx - Campfire content browser",
+      "src/components/CampfireReminderBanner.jsx - Campfire reminder notifications",
+      "src/components/CatPawFeedback.jsx - User feedback component",
+      "src/components/ChatAgent.jsx - Main chat interface component",
+      "src/components/ChatBubble.jsx - Individual chat message display",
+      "src/components/ChatInput.jsx - Chat message input interface",
+      "src/components/ClaudeConsentPopup.jsx - Claude API consent dialog",
+      "src/components/CollapsibleCodeBlock.jsx - Expandable code display",
+      "src/components/DriveBrowser.jsx - Google Drive file browser",
+      "src/components/DriveUploader.jsx - Google Drive file upload interface",
+      "src/components/EmojiPicker.jsx - Emoji selection widget",
+      "src/components/FileAccessModal.jsx - File access permission dialog",
+      "src/components/FireButton.jsx - FireLane action button",
+      "src/components/FireCatForm.jsx - FireCat configuration form",
+      "src/components/FireCatModal.jsx - FireCat modal dialog",
+      "src/components/FirelaneFormFramework.jsx - FireLane form builder",
+      "src/components/FireLaneModal.jsx - FireLane execution modal",
+      "src/components/FirelaneRecorder.jsx - FireLane action recorder",
+      "src/components/FirePlaceListingBot.jsx - FirePlace listing automation",
+      "src/components/FirePromptBar.jsx - FireLane prompt interface",
+      "src/components/GuardianBotBanner.jsx - Guardian bot notifications",
+      "src/components/GuiCommandPanel.jsx - GUI command interface",
+      "src/components/HelperBotWidget.jsx - Helper bot integration",
+      "src/components/Input.jsx - Reusable input component",
+      "src/components/InstructionBar.jsx - User instruction display",
+      "src/components/Label.jsx - Reusable label component",
+      "src/components/LaneOutputModal.jsx - FireLane output display",
+      "src/components/LoginScreen.jsx - User authentication interface",
+      "src/components/MainLayout.jsx - Main application layout",
+      "src/components/MemoryChatControl.jsx - Memory management controls",
+      "src/components/MemoryDeletionConfirm.jsx - Memory deletion confirmation",
+      "src/components/MemoryVault.jsx - Memory storage interface",
+      "src/components/MicButton.jsx - Voice input button",
+      "src/components/PersonaSwitcher.jsx - AI persona selection",
+      "src/components/PingGuardian.jsx - Guardian ping interface",
+      "src/components/PluginConsentPopup.jsx - Plugin permission dialog",
+      "src/components/PluginLauncherModal.jsx - Plugin launcher interface",
+      "src/components/PluginLoginModal.jsx - Plugin authentication modal",
+      "src/components/PredictionBar.jsx - Prediction display widget",
+      "src/components/RetryEditableInput.jsx - Retry-enabled input field",
+      "src/components/RightSidebar.jsx - Right sidebar panel",
+      "src/components/ScrollingTicker.jsx - Scrolling information ticker",
+      "src/components/SettingsPanel.jsx - Application settings interface",
+      "src/components/StopButton.jsx - Process stop button",
+      "src/components/TaskStackPanel.jsx - Task management panel",
+      "src/components/ThemeSelector.jsx - UI theme selection",
+      "src/components/TickerTape.jsx - Information ticker tape",
+      "src/components/ToneSettingsPanel.jsx - Tone configuration panel",
+      "src/components/WhisperConsentPopup.jsx - Whisper API consent dialog"
+    ],
+    "🎣 HOOKS": [
+      "src/hooks/ - Custom React hooks for state management and effects"
+    ],
+    "📊 DATA": [
+      "src/data/gui_commands.json - GUI command definitions",
+      "src/data/gui_memory.json - GUI memory configuration",
+      "src/data/inject_gui_memory.json - Memory injection data",
+      "src/data/personas.json - AI persona configurations"
+    ],
+    "🌐 API": [
+      "src/api/client.jsx - API client configuration and utilities"
+    ],
+    "🔧 EFFECTS": [
+      "src/effects/ - Visual and interactive effects"
+    ],
+    "🖥️ ELECTRON": [
+      "src/electron/ - Electron desktop app integration"
+    ],
+    "📐 SCHEMAS": [
+      "src/schemas/ - Data validation schemas"
+    ],
+    "🛠️ UTILS": [
+      "src/utils/ - Utility functions and helpers"
+    ],
+    "🌐 PUBLIC ASSETS": [
+      "public/ - Static public assets",
+      "static/ - Additional static files",
+      "index.html - HTML template"
+    ],
+    "⚙️ CONFIGURATION": [
+      "package.json - Node.js dependencies and scripts",
+      "package-lock.json - Dependency lock file",
+      "vite.config.mjs - Vite build configuration",
+      "vite.config.old.mjs - Previous Vite configuration",
+      "electron-main.cjs - Electron main process",
+      "cat_chat_settings.json - CAT CHAT application settings",
+      "daemon_traits.json - Daemon personality configuration",
+      "memory.json - Memory system configuration",
+      "memory.default.json - Default memory configuration",
+      "persona_pack.json - Persona package definitions"
+    ],
+    "🔌 PLUGINS & DATA": [
+      "plugins/ - Frontend plugin configurations",
+      "affiliate_links.json - Affiliate marketing links",
+      "en.json - English language localization",
+      "vault/ - User data vault storage"
+    ],
+    "📚 EXTERNAL API": [
+      "api/ - External API integration files"
+    ],
+    "📖 DOCUMENTATION": [
+      "docs/ - Frontend documentation files"
+    ],
+    "🗂️ LEGACY/BACKUP": [
+      "index.jsx - Legacy index component",
+      "src/components/chat_agent.jsx - Legacy chat agent (lowercase)",
+      "src/components/chat_input.jsx - Legacy chat input (lowercase)",
+      "src/components/login_screen.jsx - Legacy login screen (lowercase)",
+      "src/components/main_layout.jsx - Legacy main layout (lowercase)",
+      "src/components/mic_button.jsx - Legacy mic button (lowercase)",
+      "src/components/right_sidebar.jsx - Legacy right sidebar (lowercase)",
+      "root_config_OLD/ - Old configuration backup",
+      "vite.config.zip - Vite configuration backup"
+    ]
+  },
+  "🎯 QUICK COMMANDS": {
+    "Development Server": "npm run dev",
+    "Production Build": "npm run build",
+    "Preview Build": "npm run preview",
+    "Electron Dev": "npm run electron:dev",
+    "Electron Build": "npm run electron:build",
+    "Lint Code": "npm run lint",
+    "Format Code": "npm run format"
+  },
+  "🔑 KEY FEATURES": {
+    "Chat Interface": "Real-time AI chat with multiple personas",
+    "FireLanes": "Automation marketplace and workflow system",
+    "Memory Vault": "Persistent memory and context management", 
+    "Plugin System": "Modular plugin architecture with consent",
+    "Drive Integration": "Google Drive file browser and uploader",
+    "Campfire Social": "Community features and bot integration",
+    "Voice Input": "Whisper-powered voice to text",
+    "Desktop App": "Electron-based desktop application",
+    "Theme System": "Customizable UI themes and tones",
+    "Admin Dashboard": "System administration interface"
+  },
+  "🌐 INTEGRATIONS": {
+    "Backend API": "http://localhost:5000/api/",
+    "Google Drive": "Drive browser and file upload",
+    "OpenAI": "ChatGPT and Whisper integration",
+    "Claude": "Anthropic Claude AI integration",
+    "ElevenLabs": "Text-to-speech synthesis",
+    "Campfire": "Social community features",
+    "FireLanes": "Automation workflow execution"
+  },
+  "📱 RESPONSIVE DESIGN": {
+    "Desktop": "Full-featured desktop interface",
+    "Tablet": "Optimized tablet layout",
+    "Mobile": "Mobile-responsive design",
+    "Electron": "Native desktop application"
+  },
+  "🔒 SECURITY & PRIVACY": {
+    "API Consent": "User consent for API usage",
+    "Plugin Permissions": "Granular plugin permissions",
+    "Local Storage": "Privacy-first local data storage",
+    "Secure Vault": "Encrypted user data vault"
+  },
+  "version": "2.0-frontend",
+  "architecture": "React + Vite + Electron with Plugin System",
+  "status": "🎨 Full-Featured Frontend with FireLane Automation",
+  "last_updated": "2025-09-08",
+  "notes": "Comprehensive frontend with chat interface, automation tools, memory management, and plugin ecosystem. Brain components marked as deprecated but UI preserved for future cloud integration."
+}

@@ -1,0 +1,1 @@
+{"name": "Checklist Runner", "steps": [{"tool": "openai", "input": "Parse this task list and flag blockers"}, {"tool": "openai", "input": "Summarize status with progress indicators"}]}

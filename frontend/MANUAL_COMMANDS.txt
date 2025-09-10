@@ -1,0 +1,42 @@
+REM ====================================================================
+REM CAT CHAT Frontend Manual Fix Commands
+REM Copy and paste these commands one by one into Command Prompt
+REM ====================================================================
+
+REM Step 1: Navigate to frontend directory
+cd C:\CatChatV2.0\frontend
+
+REM Step 2: Kill any running processes  
+taskkill /F /IM node.exe
+taskkill /F /IM vite.exe
+
+REM Step 3: Remove corrupted files
+rmdir /s node_modules
+del package-lock.json
+
+REM Step 4: Clean npm cache
+npm cache clean --force
+
+REM Step 5: Fresh install
+npm install --legacy-peer-deps
+
+REM Step 6: Try to start
+npm run dev
+
+REM ====================================================================
+REM If that doesn't work, try these alternatives:
+REM ====================================================================
+
+REM Alternative 1: Force install
+npm install --legacy-peer-deps --force
+
+REM Alternative 2: Install specific packages
+npm install vite @vitejs/plugin-react react react-dom --legacy-peer-deps
+
+REM Alternative 3: Try npx directly
+npx vite
+
+REM Alternative 4: Use yarn instead of npm
+npm install -g yarn
+yarn install
+yarn dev

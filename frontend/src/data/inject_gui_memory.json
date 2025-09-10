@@ -1,0 +1,70 @@
+{
+  "gui": {
+    "components": {
+      "memoryPanel": {
+        "title": "Memory Center",
+        "sections": [
+          {
+            "label": "Identity",
+            "category": "identity"
+          },
+          {
+            "label": "Preferences",
+            "category": "preferences"
+          },
+          {
+            "label": "Session",
+            "category": "session_state"
+          },
+          {
+            "label": "Facts & Snippets",
+            "category": "short-fact"
+          },
+          {
+            "label": "Goals",
+            "category": "goals"
+          },
+          {
+            "label": "Flags",
+            "category": "safety_flags"
+          }
+        ],
+        "actions": [
+          {
+            "label": "Summarize Memory",
+            "api": "/memory/summarize",
+            "method": "GET"
+          },
+          {
+            "label": "Export Bundle",
+            "api": "/memory/export",
+            "method": "GET"
+          },
+          {
+            "label": "Forget Selected",
+            "action": "forget_selected"
+          },
+          {
+            "label": "Edit Mode",
+            "toggle": "edit_mode"
+          }
+        ],
+        "quotaDisplay": {
+          "label": "Memory Usage",
+          "api": "/memory/usage",
+          "method": "GET"
+        }
+      }
+    },
+    "commands": {
+      "forget_selected": {
+        "description": "Forget selected memory items",
+        "endpoint": "/memory/forget",
+        "method": "POST"
+      },
+      "edit_mode": {
+        "description": "Toggle manual memory editing"
+      }
+    }
+  }
+}

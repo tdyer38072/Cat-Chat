@@ -1,0 +1,84 @@
+{
+  "id": "legaldocs_daemon",
+  "title": "\ud83d\udcdc LegalDocs Daemon",
+  "description": "Generate, translate, explain, and compliance-fix legal documents with export-ready files.",
+  "inputs": [
+    {
+      "name": "task",
+      "type": "dropdown",
+      "label": "Task",
+      "options": [
+        "Translate",
+        "Explain",
+        "Generate Policy",
+        "Fix Compliance"
+      ]
+    },
+    {
+      "name": "language",
+      "type": "dropdown",
+      "label": "Language (source or target)",
+      "options": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Portuguese"
+      ]
+    },
+    {
+      "name": "policy_type",
+      "type": "dropdown",
+      "label": "Policy Type (if Generate Policy)",
+      "options": [
+        "Refund Policy",
+        "Terms of Use",
+        "Privacy Policy",
+        "Affiliate Disclosure"
+      ],
+      "optional": true
+    },
+    {
+      "name": "text",
+      "type": "textarea",
+      "label": "Paste text or draft (optional for Generate Policy)"
+    },
+    {
+      "name": "tone",
+      "type": "dropdown",
+      "label": "Tone",
+      "options": [
+        "Professional",
+        "Plain-English",
+        "Formal",
+        "Friendly"
+      ],
+      "optional": true
+    },
+    {
+      "name": "output_format",
+      "type": "dropdown",
+      "label": "Export Format",
+      "options": [
+        "txt",
+        "pdf",
+        "docx"
+      ]
+    },
+    {
+      "name": "cta_upgrade_link",
+      "type": "text",
+      "label": "Upgrade link (optional, shows FlameWriter upsell button)",
+      "optional": true
+    }
+  ],
+  "plugin": "legaldocs_plugin",
+  "use_memory": true,
+  "outputs": [
+    "text",
+    "file",
+    "memory"
+  ],
+  "inject_personality": false,
+  "auto_summary": true
+}

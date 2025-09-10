@@ -1,0 +1,12 @@
+
+CAT CHAT - TERMS OF USE
+
+Use of this application implies agreement to the following:
+- You are responsible for any content you create, share, or automate using CAT CHAT.
+- This application may use third-party services (e.g., OpenAI, Claude, Drive) under your own API credentials.
+- All automation features must be used within the bounds of your local laws and respective platform terms.
+- CAT CHAT includes safety features to block unsafe or unauthorized behavior.
+
+If you are in crisis or require help, contact emergency services or appropriate professionals. This app is not a substitute for therapy or crisis support.
+
+Affiliates may receive compensation for software links, upgrades, or service referrals shown in-app.

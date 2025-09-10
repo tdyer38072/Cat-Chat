@@ -1,0 +1,473 @@
+{
+  "gemini": {
+    "enabled": true,
+    "tier_required": "lite",
+    "fallback_allowed": true,
+    "preferred_tasks": ["multimodal", "reasoning", "vision", "video", "analysis", "code"],
+    "max_tokens": 8192,
+    "temperature": 0.7,
+    "models": ["gemini-1.5-pro", "gemini-1.5-flash", "gemini-pro-vision"],
+    "multimodal_support": {
+      "text": true,
+      "images": true,
+      "video": true,
+      "audio": true,
+      "documents": true
+    },
+    "features": {
+      "vision": "Advanced image understanding and analysis",
+      "video": "Video content analysis and summarization", 
+      "reasoning": "Complex logical reasoning and problem solving",
+      "code": "Code generation, debugging, and explanation",
+      "long_context": "Up to 2M tokens context window"
+    },
+    "free_tier": true,
+    "cost_effective": true
+  },
+  "claude": {
+    "enabled": true,
+    "tier_required": "pro",
+    "fallback_allowed": false,
+    "preferred_tasks": ["chat", "longform", "persona", "reasoning"],
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "models": ["claude-3-opus-20240229", "claude-3-sonnet-20240229"]
+  },
+  "openai": {
+    "enabled": true,
+    "tier_required": "lite",
+    "fallback_allowed": true,
+    "preferred_tasks": ["code", "tools", "fallback", "summarize"],
+    "max_tokens": 2048,
+    "temperature": 0.5,
+    "models": ["gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"]
+  },
+  "api": {
+    "enabled": true,
+    "tier_required": "lite",
+    "allow_byok": true,
+    "endpoints": ["/plugin/api/login", "/plugin/api/logout", "/plugin/api/status", "/plugin/api/validate"]
+  },
+  "whisper": {
+    "enabled": true,
+    "tier_required": "lite",
+    "preferred_tasks": ["transcribe", "voice"]
+  },
+  "elevenlabs": {
+    "enabled": true,
+    "tier_required": "pro",
+    "preferred_tasks": ["tts", "voice_synthesis"]
+  },
+  "drive_sync": {
+    "enabled": true,
+    "tier_required": "lite",
+    "auto_sync": true,
+    "sync_interval": 300
+  },
+  "notion": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["notes", "wiki", "database"],
+    "bundle": "creator_pack"
+  },
+  "airtable": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["database", "forms", "automation"],
+    "bundle": "creator_pack"
+  },
+  "dropbox": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["storage", "sync", "backup"],
+    "bundle": "creator_pack"
+  },
+  "obsidian": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["notes", "knowledge", "graph"],
+    "bundle": "creator_pack"
+  },
+  "roam": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["notes", "research", "graph"],
+    "bundle": "creator_pack"
+  },
+  "make": {
+    "enabled": true,
+    "tier_required": "lite",
+    "preferred_tasks": ["webhook", "automation"],
+    "bundle": "automation_pack"
+  },
+  "zapier": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["automation", "integration", "workflow"],
+    "bundle": "automation_pack"
+  },
+  "webflow": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["website", "cms", "design"],
+    "bundle": "automation_pack"
+  },
+  "slack": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["messaging", "notifications", "team"],
+    "bundle": "communication_pack"
+  },
+  "discord": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["messaging", "community", "voice"],
+    "bundle": "communication_pack"
+  },
+  "telegram": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["messaging", "bots", "channels"],
+    "bundle": "communication_pack"
+  },
+  "stripe": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["payments", "subscriptions", "invoicing"],
+    "bundle": "payment_pack"
+  },
+  "paypal": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["payments", "checkout", "transfers"],
+    "bundle": "payment_pack"
+  },
+  "square": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["payments", "pos", "invoicing"],
+    "bundle": "payment_pack"
+  },
+  "mailchimp": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["email", "marketing", "campaigns"],
+    "bundle": "marketing_pack"
+  },
+  "sendgrid": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["email", "transactional", "api"],
+    "bundle": "marketing_pack"
+  },
+  "twilio": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["sms", "voice", "messaging"],
+    "bundle": "marketing_pack"
+  },
+  "github": {
+    "enabled": true,
+    "tier_required": "lite",
+    "fallback_allowed": false,
+    "preferred_tasks": ["code", "repos", "ci", "file_push", "project_sync"],
+    "bundle": "developer_pack",
+    "claude_integration": true,
+    "supported_operations": [
+      "push_file", "push_files", "push_project", 
+      "create_repo", "create_gist", "get_status"
+    ]
+  },
+  "github_enhanced": {
+    "enabled": true,
+    "tier_required": "lite",
+    "fallback_allowed": false,
+    "preferred_tasks": ["claude_file_push", "conversation_export", "project_backup"],
+    "bundle": "developer_pack",
+    "claude_conversation_support": true,
+    "features": {
+      "single_file_push": true,
+      "batch_file_push": true,
+      "project_sync": true,
+      "auto_repo_creation": true,
+      "gist_creation": true,
+      "conversation_friendly": true
+    }
+  },
+  "gitlab": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["code", "ci", "devops"],
+    "bundle": "developer_pack"
+  },
+  "bitbucket": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["code", "repos", "pipelines"],
+    "bundle": "developer_pack"
+  },
+  "figma": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["design", "prototyping", "collaboration"],
+    "bundle": "design_pack"
+  },
+  "canva": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["design", "graphics", "templates"],
+    "bundle": "design_pack"
+  },
+  "adobe": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["design", "creative", "pdf"],
+    "bundle": "design_pack"
+  },
+  "youtube": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["video", "upload", "analytics"],
+    "bundle": "media_pack"
+  },
+  "vimeo": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["video", "hosting", "player"],
+    "bundle": "media_pack"
+  },
+  "twitch": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["streaming", "gaming", "chat"],
+    "bundle": "media_pack"
+  },
+  "shopify": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["ecommerce", "store", "products"],
+    "bundle": "ecommerce_pack"
+  },
+  "woocommerce": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["ecommerce", "wordpress", "shop"],
+    "bundle": "ecommerce_pack"
+  },
+  "etsy": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["marketplace", "handmade", "vintage"],
+    "bundle": "ecommerce_pack"
+  },
+  "calendly": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["scheduling", "appointments", "booking"],
+    "bundle": "scheduling_pack"
+  },
+  "zoom": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["meetings", "webinars", "video"],
+    "bundle": "scheduling_pack"
+  },
+  "teams": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["meetings", "collaboration", "chat"],
+    "bundle": "scheduling_pack"
+  },
+  "hubspot": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["crm", "marketing", "sales"],
+    "bundle": "crm_pack"
+  },
+  "salesforce": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["crm", "enterprise", "automation"],
+    "bundle": "crm_pack"
+  },
+  "pipedrive": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["crm", "sales", "pipeline"],
+    "bundle": "crm_pack"
+  },
+  "google_analytics": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["analytics", "tracking", "reports"],
+    "bundle": "analytics_pack"
+  },
+  "mixpanel": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["analytics", "events", "funnels"],
+    "bundle": "analytics_pack"
+  },
+  "segment": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["analytics", "cdp", "integration"],
+    "bundle": "analytics_pack"
+  },
+  "jira": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["project", "issues", "agile"],
+    "bundle": "project_pack"
+  },
+  "trello": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["boards", "cards", "kanban"],
+    "bundle": "project_pack"
+  },
+  "asana": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["tasks", "projects", "timeline"],
+    "bundle": "project_pack"
+  },
+  "anthropic": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["ai", "claude", "llm"],
+    "bundle": "ai_pack"
+  },
+  "cohere": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["ai", "nlp", "embeddings"],
+    "bundle": "ai_pack"
+  },
+  "aws": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["cloud", "compute", "storage"],
+    "bundle": "cloud_pack"
+  },
+  "gcp": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["cloud", "google", "ml"],
+    "bundle": "cloud_pack"
+  },
+  "azure": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["cloud", "microsoft", "enterprise"],
+    "bundle": "cloud_pack"
+  },
+  "mongodb": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["database", "nosql", "document"],
+    "bundle": "database_pack"
+  },
+  "postgresql": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["database", "sql", "relational"],
+    "bundle": "database_pack"
+  },
+  "mysql": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["database", "sql", "relational"],
+    "bundle": "database_pack"
+  },
+  "redis": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["cache", "pubsub", "session"],
+    "bundle": "infrastructure_pack"
+  },
+  "elasticsearch": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["search", "analytics", "logging"],
+    "bundle": "infrastructure_pack"
+  },
+  "kafka": {
+    "enabled": false,
+    "tier_required": "purchase",
+    "fallback_allowed": false,
+    "preferred_tasks": ["streaming", "events", "queue"],
+    "bundle": "infrastructure_pack"
+  },
+  "tier_features": {
+    "free": {
+      "max_plugins": 1,
+      "rate_limit": 10,
+      "memory_scope": "session"
+    },
+    "lite": {
+      "max_plugins": 5,
+      "rate_limit": 100,
+      "memory_scope": "day"
+    },
+    "pro": {
+      "max_plugins": -1,
+      "rate_limit": 1000,
+      "memory_scope": "unlimited"
+    },
+    "agency": {
+      "max_plugins": -1,
+      "rate_limit": -1,
+      "memory_scope": "unlimited"
+    }
+  }
+}

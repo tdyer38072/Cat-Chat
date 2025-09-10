@@ -1,0 +1,129 @@
+{
+  "updated": "2025-08-18T04:03:10.045546",
+  "components": {
+    "api": {
+      "path": "api.js",
+      "last_modified": "2025-08-16T23:18:32.996093"
+    },
+    "App": {
+      "path": "App.jsx",
+      "last_modified": "2025-08-17T00:31:11.232481"
+    },
+    "ChatBubble": {
+      "path": "ChatBubble.jsx",
+      "last_modified": "2025-08-16T19:38:25.488647"
+    },
+    "ChatInput": {
+      "path": "ChatInput.jsx",
+      "last_modified": "2025-08-16T22:35:43.118924"
+    },
+    "config": {
+      "path": "config.js",
+      "last_modified": "2025-08-15T00:00:15.292836"
+    },
+    "crypto": {
+      "path": "crypto.js",
+      "last_modified": "2025-08-14T22:57:54.764175"
+    },
+    "drive": {
+      "path": "drive.js",
+      "last_modified": "2025-08-14T22:57:54.776679"
+    },
+    "DriveBrowser": {
+      "path": "DriveBrowser.jsx",
+      "last_modified": "2025-08-16T22:36:12.563941"
+    },
+    "DriveUploader": {
+      "path": "DriveUploader.jsx",
+      "last_modified": "2025-08-16T22:36:19.463115"
+    },
+    "drive_oauth": {
+      "path": "drive_oauth.js",
+      "last_modified": "2025-08-14T22:57:54.785275"
+    },
+    "embed": {
+      "path": "embed.js",
+      "last_modified": "2025-08-14T22:57:54.767593"
+    },
+    "FireLaneModal": {
+      "path": "components/FireLaneModal.jsx",
+      "last_modified": "2025-08-17T01:14:51.494345"
+    },
+    "index": {
+      "path": "index.jsx",
+      "last_modified": "2025-08-14T22:57:54.749715"
+    },
+    "MemoryManager": {
+      "path": "MemoryManager.jsx",
+      "last_modified": "2025-08-16T17:31:38"
+    },
+    "MemoryModal": {
+      "path": "MemoryModal.jsx",
+      "last_modified": "2025-08-16T20:12:17.930983"
+    },
+    "MemoryPanel": {
+      "path": "MemoryPanel.jsx",
+      "last_modified": "2025-08-16T20:10:25.153765"
+    },
+    "PersonaSwitcher": {
+      "path": "PersonaSwitcher.jsx",
+      "last_modified": "2025-08-16T22:36:04.922876"
+    },
+    "PluginRunner": {
+      "path": "PluginRunner.jsx",
+      "last_modified": "2025-08-15T00:15:02.977684"
+    },
+    "retrieval": {
+      "path": "retrieval.js",
+      "last_modified": "2025-08-14T22:57:54.772266"
+    },
+    "SettingsPanel": {
+      "path": "SettingsPanel.jsx",
+      "last_modified": "2025-08-16T22:36:00.448544"
+    },
+    "useChatMemory": {
+      "path": "useChatMemory.js",
+      "last_modified": "2025-08-16T03:20:51.499880"
+    },
+    "useMemory": {
+      "path": "useMemory.js",
+      "last_modified": "2025-08-16T20:13:30.299566"
+    },
+    "useWhisper": {
+      "path": "useWhisper.js",
+      "last_modified": "2025-08-16T23:11:52.271292"
+    },
+    "whisper_daemon": {
+      "path": "whisper_daemon.js",
+      "last_modified": "2025-08-16T23:13:09.824559"
+    },
+    "LaneOutputModal": {
+      "path": "components/LaneOutputModal.jsx",
+      "last_modified": "2025-08-17T01:29:31.542250"
+    },
+    "PluginProfilePanel": {
+      "path": "components/PluginProfilePanel.jsx",
+      "last_modified": "2025-08-17T00:31:32.120228"
+    },
+    "PluginSettings": {
+      "path": "components/PluginSettings.jsx",
+      "last_modified": "2025-08-17T00:32:14.975308"
+    },
+    "RightSidebar": {
+      "path": "components/RightSidebar.jsx",
+      "last_modified": "2025-08-17T01:26:43.725411"
+    },
+    "main": {
+      "path": "electron/main.js",
+      "last_modified": "2025-08-14T22:57:54.793252"
+    },
+    "preload": {
+      "path": "electron/preload.js",
+      "last_modified": "2025-08-14T22:57:54.797625"
+    },
+    "lane_runner": {
+      "path": "utils/lane_runner.js",
+      "last_modified": "2025-08-17T01:16:26.531528"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "settings.title": "Settings",
+  "settings.backend_url": "Backend URL:",
+  "settings.access_tokens": "Access Tokens:",
+  "settings.api_key": "OpenAI API Key:",
+  "settings.use_memory": "Use Memory",
+  "settings.save": "Save",
+  "settings.logout": "Log Out",
+  "settings.saved_env": ".env saved",
+  "settings.saved_local": "Saved locally only",
+  "settings.cleared": "Local settings cleared",
+  "app.title": "\ud83e\udde0 CAT CHAT",
+  "app.settings": "Settings",
+  "app.memory": "Memory",
+  "app.recall": "Recall"
+}

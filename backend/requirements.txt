@@ -1,0 +1,20 @@
+flask
+flask-cors
+flask-socketio
+openai
+python-dotenv
+requests
+# Enhanced Vector Memory
+sentence-transformers
+numpy
+# System Monitoring
+psutil
+# Personal Data Encryption & Security
+cryptography
+# Voice Processing & TTS
+pyttsx3
+SpeechRecognition
+# Remove problematic dependencies that cause version conflicts
+# subprocess32 - only needed for Python < 3.2
+# sqlite3-utils - causes version conflicts
+# pyaudio - causes installation issues

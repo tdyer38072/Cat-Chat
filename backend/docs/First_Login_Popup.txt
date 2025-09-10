@@ -1,0 +1,12 @@
+
+WELCOME TO CAT CHAT
+
+Before using this application, please review the terms:
+
+- This app is for personal automation and productivity only.
+- Do not use it for harmful, abusive, or illegal purposes.
+- Plugin execution, memory storage, and cloud sync are your responsibility.
+
+By continuing, you agree to our Terms and EULA.
+
+[View Terms] [View EULA] [I AGREE]

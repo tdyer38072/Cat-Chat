@@ -1,0 +1,46 @@
+{
+  "id": "canva_inferno",
+  "name": "CanvaInferno Pro",
+  "description": "The Ultimate Content Empire Builder - Chat-driven Canva automation for unlimited template and video creation",
+  "price": 149.99,
+  "license": "lifetime_commercial_resale",
+  "category": "Content Creation",
+  "container_required": true,
+  "chat_driven": true,
+  "form_fields": [],
+  "chat_prompts": [
+    "Create 100 Instagram posts for my fitness brand with 20% off promotion",
+    "Generate 30 TikTok video templates for beauty products with luxury feel",
+    "Build a complete social media campaign for my course launch - 3 posts per day for 30 days",
+    "Make 50 Facebook ad templates for real estate with professional blue theme",
+    "Create video templates for YouTube thumbnails in tech niche",
+    "Generate template bundles for Gumroad in home decor category",
+    "Build a seasonal campaign for Christmas jewelry sales",
+    "Create carousel templates for LinkedIn business content"
+  ],
+  "example_conversations": [
+    {
+      "user": "I need 50 Instagram posts for my fitness coaching business",
+      "assistant": "🔥 Let's build your fitness empire! Tell me about your brand - what's your coaching style? Motivational? Professional? What colors represent your brand? And what's your main message to potential clients?"
+    },
+    {
+      "user": "Create template bundles I can sell on Gumroad for restaurants", 
+      "assistant": "💰 Template empire mode activated! For restaurant bundles, I'll create menu designs, social posts, story templates, and promotional materials. What style restaurants - casual, fine dining, or fast-casual? Any specific cuisines?"
+    }
+  ],
+  "memory_features": [
+    "Saves successful campaign briefs for reuse",
+    "Learns your brand preferences over time", 
+    "Remembers high-performing template styles",
+    "Stores platform-specific optimizations"
+  ],
+  "automation_capabilities": [
+    "Bulk template creation (30-100+ designs)",
+    "Multi-platform optimization",
+    "Brand consistency automation",
+    "Export URL generation",
+    "Spreadsheet automation",
+    "Bundle creation for resale",
+    "24/7 container operation"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "backend": {
+    "🚀 PRODUCTION CORE": [
+      "core/app.py - Main production Flask application",
+      "core/config.py - Production configuration management", 
+      "core/health.py - Health monitoring & circuit breakers",
+      "app.py - Legacy main app (fallback)"
+    ],
+    "🧠 BRAIN SYSTEM": [
+      "brain/brain_manager.py - Central brain manager for pattern extraction",
+      "brain/pattern_extractor.py - Extract patterns from cloned repositories",
+      "brain/local_executor.py - Local code execution and validation",
+      "brain/evolutionary_brain.py - Self-improving brain capabilities",
+      "brain/local_brain_manager.py - Local brain management",
+      "brain/advanced_extractors/ - Advanced pattern extraction modules",
+      "comprehensive_brain_trainer.py - Main brain training system",
+      "enhanced_brain_trainer.py - Enhanced training capabilities",
+      "brain_integration.py - Brain system integration",
+      "brain_enhancement_suite.py - Complete brain enhancement",
+      "brain_api.py - Brain API endpoints",
+      "brain_patterns.json - Stored brain patterns",
+      "brain_reasoning_patterns.json - Reasoning pattern storage",
+      "brain_predictive_patterns.json - Predictive pattern storage"
+    ],
+    "🔧 SERVICES LAYER": [
+      "enhanced_memory_manager.py - Enhanced memory with vector storage",
+      "enhanced_vector_memory.py - Vector memory system",
+      "plugin_router.py - Plugin routing system", 
+      "enhanced_plugin_router.py - Enhanced plugin routing",
+      "behavior_daemon.py - Background behaviors"
+    ],
+    "🌐 API LAYER": [
+      "api/chat_routes.py - Chat endpoints (/api/chat)",
+      "api/brain_routes.py - Brain training endpoints", 
+      "api/health_routes.py - System health & monitoring",
+      "helperbot_routes.py - Helper bot endpoints"
+    ],
+    "🛠️ UTILITIES": [
+      "image_vector.py - Image processing utilities",
+      "dynamic_learning_api.py - Dynamic learning capabilities",
+      "dynamic_semantic_learner.py - Semantic learning system"
+    ],
+    "📊 DATA & STORAGE": [
+      "data/memory.db - SQLite conversation database",
+      "data/brain/ - Brain pattern storage directory",
+      "behavior.db - Behavior daemon database",
+      "credentials.json - API credentials storage",
+      "cat_chat.log - Application log file"
+    ],
+    "🔑 CONFIGURATION": [
+      ".env - Environment variables & API keys",
+      "cat_chat_themes.json - Theme configuration"
+    ],
+    "🔌 PLUGINS": [
+      "plugins/openai_plugin.py - OpenAI integration",
+      "plugins/claude_plugin.py - Claude integration", 
+      "plugins/whisper_plugin.py - Voice processing",
+      "plugins/elevenlabs_plugin.py - Text-to-speech",
+      "plugins/plugin_config.json - Plugin configuration"
+    ],
+    "🤖 AUTOMATION": [
+      "bots/agent_trigger_bot.py - Agent automation",
+      "bots/fireclip_bot.py - Media processing",
+      "bots/gui_cleaner.py - Interface maintenance",
+      "bots/campfire_bot.py - Community automation",
+      "bots/gui_command_mapper.py - Command mapping"
+    ],
+    "🗂️ INFRASTRUCTURE": [
+      "infra/agent_listener.py - Event processing",
+      "infra/container_runner.py - Container management", 
+      "infra/startup_check.py - System validation",
+      "infra/agent_loop.py - Agent processing loops",
+      "infra/project_rebuilder.py - Project rebuilding",
+      "infra/registry_bootstrap.py - Registry initialization",
+      "infra/restore_agent.py - Agent restoration",
+      "infra/safe_exec_wrapper.py - Safe execution wrapper"
+    ],
+    "🔥 FIRELANES (Automation Marketplace)": [
+      "Lanes/AffiliateSparkle/ - Universal affiliate data extraction",
+      "Lanes/CanvaInferno_lite/ - Automated template empire builder",
+      "Lanes/Daemonize/ - Legal document automation",
+      "Lanes/FireClip/ - Content generation workflows",
+      "Lanes/client/ - Client dashboard components"
+    ],
+    "📚 SUPPORT FILES": [
+      "requirements.txt - Python dependencies",
+      "folder_map.json - Directory mapping",
+      "docs/ - Documentation files",
+      "bots_config/ - Bot configuration files"
+    ],
+    "🗂️ DEPRECATED (Safe to Delete)": [
+      "deprecated/app_*.py - Old app versions",
+      "deprecated/brain_*.py - Old brain components",
+      "deprecated/missing_routes.py - Obsolete files"
+    ],
+    "⚙️ DEVELOPMENT TOOLS": [
+      "backend_only.bat - Backend-only startup",
+      "fix_frontend.bat - Frontend fixing script",
+      "KILL_TRAINING.bat - Emergency training stop",
+      "enhance_brain.bat - Brain enhancement script"
+    ]
+  },
+  "frontend": {
+    "🗃️ BUILT FILES": [
+      "dist/index.html - Main HTML file",
+      "dist/assets/ - CSS, JS, images"
+    ],
+    "📝 SOURCE CODE": [
+      "src/App.jsx - Main React component",
+      "src/main.jsx - Entry point",
+      "src/index.jsx - Index component",
+      "src/components/ - React components",
+      "src/hooks/ - React hooks",
+      "src/data/ - Static data",
+      "src/api/ - API client modules",
+      "src/electron/ - Electron integration",
+      "src/effects/ - Effect modules",
+      "src/schemas/ - Data schemas",
+      "src/utils/ - Utility functions"
+    ],
+    "🌐 PUBLIC ASSETS": [
+      "public/index.html - HTML template",
+      "public/config/ - Frontend config",
+      "static/ - Static assets"
+    ],
+    "⚙️ CONFIGURATION": [
+      "package.json - Dependencies", 
+      "vite.config.mjs - Build configuration",
+      "vite.config.fixed.mjs - Fixed build config",
+      "electron-main.cjs - Desktop app",
+      "cat_chat_settings.json - CAT CHAT settings",
+      "daemon_traits.json - Daemon configuration",
+      "memory.json - Memory configuration",
+      "memory.default.json - Default memory config",
+      "persona_pack.json - Persona configurations"
+    ],
+    "🔌 PLUGINS & DATA": [
+      "plugins/ - Frontend plugin configurations",
+      "affiliate_links.json - Affiliate link data",
+      "en.json - Internationalization",
+      "vault/ - User data storage"
+    ]
+  },
+  "🎯 QUICK START COMMANDS": {
+    "Production System (Recommended)": "cd backend && python app.py",
+    "Brain Training": "cd backend && python comprehensive_brain_trainer.py",
+    "Health Check": "GET http://localhost:5000/api/health",
+    "Chat API": "POST http://localhost:5000/api/chat",
+    "Frontend Dev": "cd frontend && npm run dev"
+  },
+  "🔑 CRITICAL ENDPOINTS": {
+    "Main Interface": "http://localhost:5000",
+    "Health Monitoring": "http://localhost:5000/api/health", 
+    "System Status": "http://localhost:5000/api/status",
+    "Brain Training": "http://localhost:5000/api/brain/training/modes",
+    "Chat History": "http://localhost:5000/api/chat/history"
+  },
+  "📊 MONITORING & DEBUG": {
+    "Real-time Health": "/api/health - Comprehensive system status",
+    "Brain Stats": "/api/brain/stats - Brain performance metrics",
+    "Training Status": "/api/brain/training/status - Active training modes",
+    "Application Logs": "cat_chat.log - File-based logging",
+    "Brain Activity": "/api/brain/activity - Brain activity log"
+  },
+  "version": "1.11-production",
+  "architecture": "Local-First AI with Brain Training & FireLane Automation",
+  "status": "🧠 Brain Training Active - Self-Improving AI System",
+  "last_updated": "2025-09-06",
+  "notes": "Complete ecosystem with local brain training, pattern extraction from repositories, FireLane automation marketplace, and privacy-first architecture. Brain system actively learning from Continue.dev and reasoning repositories."
+}

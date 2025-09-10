@@ -1,0 +1,13 @@
+README.md  2279 bytes
+gui/bridge.js  1410 bytes
+gui/icon.png  988 bytes
+gui/index.html  5125 bytes
+gui/main.js  1774 bytes
+lane.json  1730 bytes
+manifest.json  536 bytes
+output_example.txt  289 bytes
+plugins/plugin_handler.py  536 bytes
+python/env_helper.py  862 bytes
+python/exporter.py  1201 bytes
+python/legaldocs_runner.py  3055 bytes
+sample_input.json  208 bytes

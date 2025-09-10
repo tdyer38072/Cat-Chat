@@ -1,0 +1,12 @@
+{
+  "lane_name": "FlameThrower",
+  "description": "Generate a full content drop: hook, pitch, CTA, hashtags, and tagline",
+  "input_fields": [
+    { "id": "product", "label": "Product or Offer Name", "type": "text", "required": true },
+    { "id": "niche", "label": "Niche", "type": "text", "required": true },
+    { "id": "audience", "label": "Audience", "type": "text", "required": true },
+    { "id": "goal", "label": "Goal (what result do they want?)", "type": "text", "required": true },
+    { "id": "tone", "label": "Tone", "type": "dropdown", "options": ["Bold", "Curious", "Emotional", "Playful"], "default": "Bold" },
+    { "id": "output_format", "label": "Export Format", "type": "dropdown", "options": ["csv", "txt", "docx"], "default": "csv" }
+  ]
+}

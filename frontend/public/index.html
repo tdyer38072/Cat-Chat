@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAT CHAT v1.11 - FRESH</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        
+        .container {
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .timestamp {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐱 CAT CHAT v1.11</h1>
+        <p>Local AI Assistant Platform - FRESH LOAD</p>
+        
+        <div class="status" id="status">
+            ✅ Frontend is working! (No React imports)
+        </div>
+        
+        <div>
+            <button onclick="testBackend()">🔧 Test Backend Connection</button>
+            <button onclick="startBrainTraining()">🧠 Start Brain Training</button>
+            <button onclick="getBrainStats()">📊 Brain Statistics</button>
+        </div>
+        
+        <div id="results" style="margin-top: 2rem; max-width: 600px;"></div>
+    </div>
+    
+    <div class="timestamp">
+        Loaded: <span id="loadTime"></span>
+    </div>
+    
+    <script>
+        // Show load time to confirm fresh load
+        document.getElementById('loadTime').textContent = new Date().toLocaleTimeString();
+        
+        async function testBackend() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p style="color: yellow;">🔄 Testing backend connection...</p>';
+            
+            try {
+                const response = await fetch('/api/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    results.innerHTML = `
+                        <div style="color: lightgreen; text-align: left; background: rgba(0,255,0,0.1); padding: 1rem; border-radius: 8px;">
+                            <h3>✅ Backend Connected!</h3>
+                            <p><strong>Status:</strong> ${data.flask}</p>
+                            <p><strong>Version:</strong> ${data.version || 'Unknown'}</p>
+                            <p><strong>Memory Loaded:</strong> ${data.memory_loaded ? 'Yes' : 'No'}</p>
+                            <p><strong>Plugins:</strong> ${data.plugin_count || 0}</p>
+                        </div>
+                    `;
+                } else {
+                    results.innerHTML = `<p style="color: orange;">⚠️ Backend responded with error: ${response.status}</p>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<p style="color: lightcoral;">❌ Backend connection failed: ${error.message}</p>`;
+            }
+        }
+        
+        async function startBrainTraining() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p style="color: yellow;">🧠 Starting brain training...</p>';
+            
+            try {
+                const response = await fetch('/api/brain/start-training', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mode: 'moderate' })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    results.innerHTML = `
+                        <div style="color: lightgreen; background: rgba(0,255,0,0.1); padding: 1rem; border-radius: 8px;">
+                            <h3>🧠 Brain Training Started!</h3>
+                            <p><strong>Mode:</strong> ${data.mode}</p>
+                            <p><strong>Status:</strong> ${data.message}</p>
+                        </div>
+                    `;
+                    
+                    // Start monitoring
+                    setTimeout(getBrainStats, 2000);
+                } else {
+                    const errorData = await response.json();
+                    results.innerHTML = `<p style="color: orange;">⚠️ Brain training failed: ${errorData.message}</p>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<p style="color: lightcoral;">❌ Brain training error: ${error.message}</p>`;
+            }
+        }
+        
+        async function getBrainStats() {
+            const results = document.getElementById('results');
+            
+            try {
+                const response = await fetch('/api/brain/stats');
+                if (response.ok) {
+                    const stats = await response.json();
+                    results.innerHTML = `
+                        <div style="color: lightblue; background: rgba(0,150,255,0.1); padding: 1rem; border-radius: 8px; text-align: left;">
+                            <h3>📊 Brain Statistics</h3>
+                            <p><strong>Patterns Learned:</strong> ${stats.patterns_learned}</p>
+                            <p><strong>Training Speed:</strong> ${stats.training_speed}/sec</p>
+                            <p><strong>Confidence Average:</strong> ${(stats.confidence_avg * 100).toFixed(1)}%</p>
+                            <p><strong>Memory Usage:</strong> ${stats.memory_usage}MB</p>
+                            <p><strong>Uptime:</strong> ${stats.uptime}s</p>
+                            <p><strong>Last Update:</strong> ${new Date(stats.last_update * 1000).toLocaleTimeString()}</p>
+                        </div>
+                    `;
+                } else {
+                    results.innerHTML = `<p style="color: orange;">⚠️ Could not get brain stats: ${response.status}</p>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<p style="color: lightcoral;">❌ Brain stats error: ${error.message}</p>`;
+            }
+        }
+        
+        // Auto-test backend on load
+        window.addEventListener('load', () => {
+            console.log('🚀 CAT CHAT Frontend loaded successfully!');
+            setTimeout(testBackend, 1000);
+        });
+    </script>
+</body>
+</html>

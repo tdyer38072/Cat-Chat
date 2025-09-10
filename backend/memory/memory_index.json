@@ -1,0 +1,16 @@
+// === memory_index.json ===
+// 📁 Memory Layer File — memory_index.json
+
+{
+  "current": null,
+  "snapshots": [
+    {
+      "file": "memory_index.json",
+      "size_kb": 0.1,
+      "last_modified": 1755697980.1027591,
+      "summarized": false
+    }
+  ],
+  "archives": [],
+  "last_updated": null
+}

@@ -1,0 +1,83 @@
+{
+  "id": "affiliate_sparkle",
+  "name": "AffiliateSparkle Pro",
+  "description": "Legal affiliate data collection & campaign management - Extract your affiliate data automatically",
+  "price": 49.99,
+  "license": "lifetime_commercial",
+  "category": "Marketing",
+  "legal_notice": true,
+  "container_required": true,
+  "fields": [
+    {
+      "id": "platform",
+      "label": "Select Affiliate Platform",
+      "type": "select",
+      "options": [
+        {"value": "shein", "label": "👗 Shein Affiliate"},
+        {"value": "amazon", "label": "📦 Amazon Associates (Beta)"},
+        {"value": "custom", "label": "🔧 Custom Platform (User-guided)"}
+      ],
+      "required": true
+    },
+    {
+      "id": "affiliate_code",
+      "label": "Your Affiliate Code (Optional - helps auto-detection)",
+      "type": "text",
+      "placeholder": "e.g., YOUR_AFFILIATE_ID",
+      "help_text": "Enter your affiliate code if you know it - makes extraction more accurate"
+    },
+    {
+      "id": "scraping_guidance",
+      "label": "Describe where your affiliate links/campaigns are located",
+      "type": "textarea",
+      "placeholder": "e.g., \"My campaigns are in the Campaigns tab, each product has an affiliate link button\"",
+      "help_text": "Help the bot navigate your dashboard by describing the layout"
+    },
+    {
+      "id": "download_thumbnails",
+      "label": "Download product thumbnails for local use",
+      "type": "boolean",
+      "default": false,
+      "help_text": "Downloads small product images for visual campaigns (uses more storage)"
+    },
+    {
+      "id": "export_formats",
+      "label": "Export Formats",
+      "type": "multiselect",
+      "options": [
+        {"value": "excel", "label": "📊 Excel (.xlsx)"},
+        {"value": "google_sheets", "label": "📋 Google Sheets Compatible"},
+        {"value": "csv", "label": "📄 CSV/TXT"}
+      ],
+      "default": ["excel", "csv"],
+      "required": true
+    },
+    {
+      "id": "campaign_filter",
+      "label": "Campaign Filter (Optional)",
+      "type": "text",
+      "placeholder": "e.g., \"Summer Sale\", \"Winter Collection\"",
+      "help_text": "Only extract campaigns containing this text (leave blank for all)"
+    }
+  ],
+  "legal_disclaimer": {
+    "title": "⚖️ LEGAL COMPLIANCE REQUIRED",
+    "content": [
+      "🔐 You must be a legally authorized affiliate partner for the selected platform",
+      "✅ You will need to manually log in to verify your legitimate access",
+      "📋 This tool only extracts data from YOUR own affiliate dashboard",
+      "⚠️ You are responsible for compliance with platform terms of service",
+      "💼 By proceeding, you confirm you have legal rights to access this data",
+      "",
+      "🚫 DO NOT use this tool on platforms where you are not an authorized affiliate"
+    ],
+    "acknowledgment_required": true
+  },
+  "chat_prompts": [
+    "Help me extract my Shein affiliate campaigns",
+    "I need to organize my affiliate product data into a spreadsheet",
+    "Extract my summer sale campaign data",
+    "Help me find all products with high commission rates",
+    "Create a marketing spreadsheet from my affiliate dashboard"
+  ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LegalDocs Daemon</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#151a28; --ink:#e7ecf6; --muted:#9fb0c8;
+    --accent:#2d66ff; --accent2:#1c2a46; --ok:#2ecc71; --warn:#ffb347;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #1e2638;background:linear-gradient(180deg,#121a2a,#0f1420)}
+  header img{width:28px;height:28px}
+  header h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.2px}
+  .wrap{display:grid;grid-template-columns: 420px 1fr; gap:16px; padding:16px; max-width:1200px; margin:0 auto}
+  .card{background:var(--panel);border:1px solid #1e2638;border-radius:16px; padding:16px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  select, input[type=text], textarea{width:100%; background:#0f1524; color:var(--ink); border:1px solid #26314a; border-radius:10px; padding:10px 12px; outline:none}
+  textarea{height:180px; resize:vertical; line-height:1.45}
+  .row{display:grid;grid-template-columns:1fr 1fr; gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center; gap:8px; border:none; background:var(--accent); color:white; padding:12px 16px; border-radius:12px; cursor:pointer; font-weight:600; box-shadow:0 8px 24px rgba(45,102,255,.25)}
+  .btn:disabled{opacity:.5; cursor:not-allowed}
+  .btn.subtle{background:#1a2340; color:#b8c6e3; box-shadow:none}
+  .footer{display:flex;justify-content:space-between;align-items:center; gap:8px; margin-top:12px}
+  .preview{white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; color:#d7e3ff; min-height:220px}
+  .disclaimer{font-size:11px;color:#92a1bb}
+  .dots{display:inline-block}
+  .dots:after{content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow: 12px 0 0 var(--accent), 24px 0 0 var(--accent); animation: blink 1s infinite}
+  @keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+</style>
+</head>
+<body>
+  <header>
+    <img src="./icon.png" alt="icon"/>
+    <h1>LegalDocs Daemon</h1>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Task</label>
+          <select id="task">
+            <option>Translate</option>
+            <option>Explain</option>
+            <option>Generate Policy</option>
+            <option>Fix Compliance</option>
+          </select>
+        </div>
+        <div>
+          <label>Language (source or target)</label>
+          <select id="language">
+            <option>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Portuguese</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label>Policy Type</label>
+          <select id="policy_type">
+            <option>Refund Policy</option>
+            <option>Terms of Use</option>
+            <option>Privacy Policy</option>
+            <option>Affiliate Disclosure</option>
+          </select>
+        </div>
+        <div>
+          <label>Output Format</label>
+          <select id="output_format">
+            <option>txt</option>
+            <option>pdf</option>
+            <option>docx</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Text / Draft (optional for Generate Policy)</label>
+        <textarea id="text" placeholder="Paste legal text, a contract excerpt, caption, or leave blank when generating a policy..."></textarea>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label>Tone</label>
+          <select id="tone">
+            <option>Professional</option>
+            <option>Plain-English</option>
+            <option>Formal</option>
+            <option>Friendly</option>
+          </select>
+        </div>
+        <div>
+          <label>Upgrade URL (optional)</label>
+          <input id="upgrade_url" type="text" placeholder="https://www.lookahcat.com"/>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <button class="btn" id="runBtn">Run <span class="dots" id="working" style="display:none"></span></button>
+          <button class="btn subtle" id="folderBtn">Save Folder</button>
+        </div>
+        <div>
+          <button class="btn subtle" id="upgradeBtn" title="Open FlameWriter bundle">Upgrade to FlameWriter</button>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="margin-top:10px">⚠️ Not legal advice. Review outputs before use.</div>
+    </div>
+
+    <div class="card">
+      <label>Preview</label>
+      <div id="preview" class="preview">Output preview will appear here...</div>
+    </div>
+  </div>
+
+<script src="./bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "task": "Generate Policy",
+  "language": "English",
+  "policy_type": "Refund Policy",
+  "text": "",
+  "tone": "Professional",
+  "output_format": "docx",
+  "cta_upgrade_link": "https://www.lookahcat.com"
+}

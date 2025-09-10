@@ -1,0 +1,143 @@
+{
+  "version": "1.12",
+  "user_settings": {
+    "FLUFF_LEVEL": 2,
+    "TONE_LEVEL": 1,
+    "FILTER_LEVEL": "pg",
+    "MODEL_LOCK": "none",
+    "ACTIVE_PERSONA": "assistant",
+    "USE_MEMORY": true,
+    "MEMORY_DEPTH": 5
+  },
+  "dial_mappings": {
+    "fluff": {
+      "0": {
+        "name": "Minimal",
+        "description": "Just the facts",
+        "verbosity": 1,
+        "max_tokens_multiplier": 0.6
+      },
+      "1": {
+        "name": "Concise",
+        "description": "Brief and clear",
+        "verbosity": 2,
+        "max_tokens_multiplier": 0.8
+      },
+      "2": {
+        "name": "Balanced",
+        "description": "Normal detail",
+        "verbosity": 3,
+        "max_tokens_multiplier": 1.0
+      },
+      "3": {
+        "name": "Verbose",
+        "description": "Extra context",
+        "verbosity": 4,
+        "max_tokens_multiplier": 1.3
+      }
+    },
+    "tone": {
+      "0": {
+        "name": "Formal",
+        "description": "Professional tone",
+        "personality": 2,
+        "temperature_adjustment": -0.2
+      },
+      "1": {
+        "name": "Neutral",
+        "description": "Balanced approach",
+        "personality": 5,
+        "temperature_adjustment": 0
+      },
+      "2": {
+        "name": "Friendly",
+        "description": "Casual and warm",
+        "personality": 7,
+        "temperature_adjustment": 0.1
+      },
+      "3": {
+        "name": "Playful",
+        "description": "Fun and energetic",
+        "personality": 9,
+        "temperature_adjustment": 0.2
+      }
+    },
+    "filter": {
+      "pg": {
+        "name": "PG",
+        "description": "Family friendly",
+        "level": 3,
+        "block_keywords": ["fuck", "shit", "damn", "hell", "ass", "bitch"],
+        "warn_keywords": ["sex", "violence", "drugs"]
+      },
+      "teen": {
+        "name": "Teen",
+        "description": "Mild content okay",
+        "level": 2,
+        "block_keywords": ["fuck", "shit"],
+        "warn_keywords": []
+      },
+      "off": {
+        "name": "Off",
+        "description": "Unfiltered responses",
+        "level": 1,
+        "block_keywords": [],
+        "warn_keywords": []
+      }
+    }
+  },
+  "model_preferences": {
+    "priority_order": ["claude-3-opus", "gpt-4", "claude-3-sonnet", "gpt-3.5-turbo"],
+    "fallback_enabled": true,
+    "warn_on_fallback": true
+  },
+  "tier_limits": {
+    "free": {
+      "max_personas": 3,
+      "max_fluff": 2,
+      "max_tone": 2,
+      "filter_options": ["pg", "teen"],
+      "models_allowed": ["gpt-3.5-turbo"]
+    },
+    "lite": {
+      "max_personas": 3,
+      "max_fluff": 3,
+      "max_tone": 3,
+      "filter_options": ["pg", "teen", "off"],
+      "models_allowed": ["gpt-3.5-turbo", "claude-3-haiku"]
+    },
+    "pro": {
+      "max_personas": 7,
+      "max_fluff": 3,
+      "max_tone": 3,
+      "filter_options": ["pg", "teen", "off"],
+      "models_allowed": ["gpt-3.5-turbo", "gpt-4", "claude-3-sonnet", "claude-3-haiku"]
+    },
+    "agency": {
+      "max_personas": -1,
+      "max_fluff": 3,
+      "max_tone": 3,
+      "filter_options": ["pg", "teen", "off"],
+      "models_allowed": ["all"]
+    }
+  },
+  "backend_sync": {
+    "auto_save": true,
+    "sync_interval_ms": 5000,
+    "endpoints": {
+      "save_settings": "/api/settings/save",
+      "load_settings": "/api/settings/load",
+      "sync_persona": "/api/settings/persona",
+      "sync_dials": "/api/settings/tone"
+    }
+  },
+  "feature_flags": {
+    "enable_personas": true,
+    "enable_tone_controls": true,
+    "enable_filter": true,
+    "enable_model_lock": false,
+    "enable_memory": true,
+    "enable_claude_warning": true,
+    "show_upgrade_prompts": true
+  }
+}

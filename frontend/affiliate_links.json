@@ -1,0 +1,82 @@
+{
+  "elevenlabs": {
+    "label": "Get ElevenLabs Pro",
+    "url": "https://affiliate.elevenlabs.io/ref/yourcode",
+    "button": "Unlock Plugin",
+    "commission": "30% recurring"
+  },
+  "claude": {
+    "label": "Activate Claude",
+    "url": "https://www.anthropic.com/",
+    "button": "Use Claude Fallback"
+  },
+  "drive": {
+    "label": "Upgrade Google Workspace",
+    "url": "https://workspace.google.com/partner/catchat",
+    "button": "Upgrade Drive",
+    "commission": "20% recurring"
+  },
+  "notion": {
+    "label": "Get Notion for Memory Storage",
+    "url": "https://affiliate.notion.so/catchat",
+    "button": "Sign Up Free",
+    "commission": "50% first year",
+    "free_tier": "Perfect for AI memory storage"
+  },
+  "dropbox": {
+    "label": "Upgrade Dropbox for Backups",
+    "url": "https://db.tt/catchat-ref", 
+    "button": "Get 2TB Storage",
+    "commission": "25% recurring",
+    "free_tier": "2GB free storage available"
+  },
+  "obsidian": {
+    "label": "Get Obsidian Sync",
+    "url": "https://obsidian.md/sync?ref=catchat",
+    "button": "Sync Across Devices",
+    "commission": "20%",
+    "free_tier": "Free for personal use"
+  },
+  "airtable": {
+    "label": "Upgrade Airtable for Databases",
+    "url": "https://airtable.com/invite/r/catchat",
+    "button": "Get Pro Features",
+    "commission": "25% recurring"
+  },
+  "make": {
+    "label": "Automate with Make.com",
+    "url": "https://make.com/partner/catchat",
+    "button": "Connect 1000+ Apps",
+    "commission": "25% recurring"
+  },
+  "zapier": {
+    "label": "Zapier Premium Automation",
+    "url": "https://zapier.com/partner/catchat",
+    "button": "Unlimited Zaps",
+    "commission": "30% recurring"
+  },
+  "firelane_packs": {
+    "label": "Get Creator Plugin Pack",
+    "url": "https://yourstore.com/firelanes",
+    "button": "Buy Pack"
+  },
+  "custom_plugin": {
+    "label": "Unlock Custom Plugin",
+    "url": "https://yourstore.com/plugin/custom",
+    "button": "Install"
+  },
+  "bundles": {
+    "creator_pack": {
+      "label": "Creator Pack - $19.99",
+      "url": "/bundles/creator_pack",
+      "button": "Unlock Storage Plugins",
+      "includes": ["notion", "dropbox", "obsidian", "airtable", "roam"]
+    },
+    "automation_pack": {
+      "label": "Automation Pack - $29.99", 
+      "url": "/bundles/automation_pack",
+      "button": "Automate Everything",
+      "includes": ["make", "zapier", "webflow"]
+    }
+  }
+}

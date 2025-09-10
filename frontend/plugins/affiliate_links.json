@@ -1,0 +1,12 @@
+// === affiliate_links.json ===
+// 📁 Frontend Plugin Settings (stored locally)
+
+{
+  "placeholder_example": {
+    "label": "\u26a0\ufe0f Plugin Name Missing",
+    "affiliate_url": "https://example.com/your-affiliate-link",
+    "category": "unsorted",
+    "requires_api": false,
+    "note": "This is a placeholder. Please update affiliate_links.json to insert the correct plugin metadata and affiliate URL."
+  }
+}

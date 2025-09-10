@@ -1,0 +1,113 @@
+{
+  "id": "whisperwriter_lane",
+  "title": "\ud83d\udcdd WhisperWriter",
+  "description": "Soft-spoken creative writing generator for blogs, books, emails, and more.",
+  "inputs": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "label": "Content Type",
+      "options": [
+        "Book",
+        "Blog Post",
+        "Mini Guide",
+        "One-Pager",
+        "Social Carousel",
+        "Email Sequence",
+        "Course Outline"
+      ]
+    },
+    {
+      "name": "topic",
+      "type": "text",
+      "label": "Main Topic"
+    },
+    {
+      "name": "audience",
+      "type": "text",
+      "label": "Audience / Niche"
+    },
+    {
+      "name": "tone",
+      "type": "dropdown",
+      "label": "Voice Style",
+      "options": [
+        "Introspective",
+        "Motivational",
+        "Journalistic",
+        "Conversational",
+        "Reflective",
+        "Casual",
+        "Professional"
+      ]
+    },
+    {
+      "name": "goal",
+      "type": "text",
+      "label": "Intended Outcome"
+    },
+    {
+      "name": "description",
+      "type": "textarea",
+      "label": "Seed Notes"
+    },
+    {
+      "name": "length",
+      "type": "dropdown",
+      "label": "Target Length",
+      "options": [
+        "Short (1-2 pages)",
+        "Medium (3-5 pages)",
+        "Full (10-50+ pages)",
+        "Custom"
+      ]
+    },
+    {
+      "name": "include_cover",
+      "type": "checkbox",
+      "label": "Include Cover Page",
+      "default": false
+    },
+    {
+      "name": "include_toc",
+      "type": "checkbox",
+      "label": "Include Table of Contents",
+      "default": true
+    },
+    {
+      "name": "include_images",
+      "type": "checkbox",
+      "label": "Include Images",
+      "default": false
+    },
+    {
+      "name": "image_provider",
+      "type": "dropdown",
+      "label": "Image Source",
+      "options": [
+        "Pexels",
+        "Unsplash",
+        "Both"
+      ]
+    },
+    {
+      "name": "image_count",
+      "type": "dropdown",
+      "label": "Number of Images",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "plugin": "flamewriter_plugin",
+  "use_memory": true,
+  "outputs": [
+    "text",
+    "memory",
+    "file"
+  ]
+}

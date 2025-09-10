@@ -1,0 +1,178 @@
+# === CAT CHAT v3.0 PRODUCTION .GITIGNORE ===
+
+# === SECURITY & CREDENTIALS ===
+.env
+.env.*
+!.env.template
+credentials.json
+*.key
+*.pem
+*.crt
+config/secrets.json
+backend/.env
+frontend/.env
+
+# === API KEYS & TOKENS ===
+*api_key*
+*secret_key*
+*token*
+*password*
+
+# === DATABASE FILES ===
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/*.db
+backend/memory.db
+backend/behavior.db*
+
+# === LOG FILES ===
+*.log
+logs/
+backend/logs/
+backend/cat_chat.log
+backend/startup_error.log
+private_logs/
+cloudbrain_logs/
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+backend/venv/
+.venv/
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# === NODE.JS & FRONTEND ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Frontend Build
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/out/
+
+# === SYSTEM FILES ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# === TEMPORARY FILES ===
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*~
+.*.swp
+.*.swo
+
+# === DEVELOPMENT FILES ===
+*.test.js
+test_*.py
+debug_*.py
+*_test.py
+*_debug.py
+
+# === MEMORY & CACHE FILES ===
+memory.json
+memory.default.json
+backend/memory.json
+backend/memory.default.json
+memory_ingest/
+memory_ingest_failed/
+memory_ingest_processed/
+
+# === OUTPUT & GENERATED FILES ===
+output/
+backend/output/
+*.generated.*
+*.auto.*
+
+# === DEPRECATED & OLD FILES ===
+deprecated/
+deprecated_*/
+*_deprecated/
+*_old/
+*.old
+*_backup/
+*_bak/
+
+# === BATCH & DEBUG FILES ===
+*.bat
+!ULTIMATE_CAT_CHAT_LAUNCHER.bat
+!MINIMAL_CAT_CHAT_LAUNCHER.bat
+debug_*.bat
+test_*.bat
+fix_*.bat
+emergency_*.bat
+
+# === LARGE BINARIES ===
+*.exe
+*.dll
+*.so
+*.dylib
+
+# === ARCHIVES ===
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# === LOCAL CONFIG ===
+.local
+.cache
+.config

@@ -1,0 +1,615 @@
+{
+  "themes": [
+    {
+      "name": "Hacker Noir",
+      "id": "hacker_noir",
+      "description": "Dark theme with neon green accents. Feels like you're chatting with your assistant inside the Matrix.",
+      "default_persona": "HQ",
+      "css_class": "dark-hacker",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Cozy Vibes",
+      "id": "cozy_vibes",
+      "description": "Soft pastels, smooth edges, and cat-friendly UI. Great for journaling, venting, or thinking out loud.",
+      "default_persona": "Soft",
+      "css_class": "light-cozy",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Chaos Mode",
+      "id": "chaos_mode",
+      "description": "Emoji overload, color storm, and unfiltered sass. This UI was raised on Red Bull and TikTok.",
+      "default_persona": "Asshole Mode",
+      "css_class": "wild-chaos",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Midnight Synth",
+      "id": "midnight_synth",
+      "description": "Retro-futuristic blues and pinks, with gridline animations and synthwave edge.",
+      "default_persona": "Hacker Bro",
+      "css_class": "synth-midnight",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Softcore Silicon",
+      "id": "softcore_silicon",
+      "description": "Muted beige meets warm whites. Feels like a high-end startup hugged by a latte.",
+      "default_persona": "Coach Cat",
+      "css_class": "light-softcore",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Electric Bloom",
+      "id": "electric_bloom",
+      "description": "Vibrant gradients, floral bursts, and UI petals that pop. It's spring in the matrix.",
+      "default_persona": "Fairy Guide",
+      "css_class": "bloom-bright",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Astral Glass",
+      "id": "astral_glass",
+      "description": "Transparent panels, floating UI, and interstellar dust \u2014 like chatting in zero gravity.",
+      "default_persona": "Therapist",
+      "css_class": "glass-astral",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Neo Noir",
+      "id": "neo_noir",
+      "description": "Dark chrome gradients, moody purples, neon glow accents. Feels like talking to an AI inside a cyberdream.",
+      "default_persona": "Agent",
+      "css_class": "dark-neo",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Cozy Horror",
+      "id": "cozy_horror",
+      "description": "A dark, flickering candlelight aesthetic with soft textures and eerie charm. Perfect for spooky yet comforting interactions.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-cozy-horror",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Apple Launch",
+      "id": "apple_launch",
+      "description": "Sleek, minimal, and premium. Inspired by Apple's product launch elegance with bold type, soft gradients, and high-focus zones.",
+      "default_persona": "NeoGPT",
+      "css_class": "theme-apple-launch",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Neon Vaporwave",
+      "id": "neon_vaporwave",
+      "description": "Bright glitchy overlays, chrome text, pink-purple gradients, and retro grids. A UI that pulses with synthwave energy.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-neon-vaporwave",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Teacher Dream",
+      "id": "teacher_dream",
+      "description": "Configurable 3rdgeneration task-force with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-teacher_dream",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Half Field",
+      "id": "half_field",
+      "description": "Optional multi-tasking challenge with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-half_field",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Least Skin",
+      "id": "least_skin",
+      "description": "Phased context-sensitive paradigm with a UI twist designed for max vibe impact.",
+      "default_persona": "Soft",
+      "css_class": "theme-least_skin",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Just Pulse",
+      "id": "just_pulse",
+      "description": "Profit-focused heuristic moratorium with a UI twist designed for max vibe impact.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-just_pulse",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Southern Dream",
+      "id": "southern_dream",
+      "description": "Reactive solution-oriented definition with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-southern_dream",
+      "tier_required": "pro"
+    },
+    {
+      "name": "High Skin",
+      "id": "high_skin",
+      "description": "Digitized composite contingency with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-high_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Claim Dream",
+      "id": "claim_dream",
+      "description": "Enhanced zero administration emulation with a UI twist designed for max vibe impact.",
+      "default_persona": "HQ",
+      "css_class": "theme-claim_dream",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Behind Phase",
+      "id": "behind_phase",
+      "description": "Extended background encoding with a UI twist designed for max vibe impact.",
+      "default_persona": "HQ",
+      "css_class": "theme-behind_phase",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Deep Field",
+      "id": "deep_field",
+      "description": "Re-contextualized scalable frame with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-deep_field",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Build Skin",
+      "id": "build_skin",
+      "description": "Streamlined global matrices with a UI twist designed for max vibe impact.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-build_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Race Pulse",
+      "id": "race_pulse",
+      "description": "Persevering responsive firmware with a UI twist designed for max vibe impact.",
+      "default_persona": "Soft",
+      "css_class": "theme-race_pulse",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Receive Phase",
+      "id": "receive_phase",
+      "description": "Cross-platform stable database with a UI twist designed for max vibe impact.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-receive_phase",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Her Skin",
+      "id": "her_skin",
+      "description": "Switchable context-sensitive core with a UI twist designed for max vibe impact.",
+      "default_persona": "NeoGPT",
+      "css_class": "theme-her_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "And Drop",
+      "id": "and_drop",
+      "description": "Synergistic user-facing collaboration with a UI twist designed for max vibe impact.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-and_drop",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Hope Skin",
+      "id": "hope_skin",
+      "description": "Expanded grid-enabled array with a UI twist designed for max vibe impact.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-hope_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "This Glow",
+      "id": "this_glow",
+      "description": "Focused value-added challenge with a UI twist designed for max vibe impact.",
+      "default_persona": "HQ",
+      "css_class": "theme-this_glow",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Magazine Glow",
+      "id": "magazine_glow",
+      "description": "Synergized empowering alliance with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-magazine_glow",
+      "tier_required": "pro"
+    },
+    {
+      "name": "What Mode",
+      "id": "what_mode",
+      "description": "Object-based upward-trending methodology with a UI twist designed for max vibe impact.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-what_mode",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Daughter Dream",
+      "id": "daughter_dream",
+      "description": "Object-based multi-tasking matrix with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-daughter_dream",
+      "tier_required": "pro"
+    },
+    {
+      "name": "The Dream",
+      "id": "the_dream",
+      "description": "Extended static process improvement with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-the_dream",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Do Skin",
+      "id": "do_skin",
+      "description": "Cross-platform context-sensitive emulation with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-do_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Individual Field",
+      "id": "individual_field",
+      "description": "Open-architected tangible interface with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-individual_field",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Mother Beat",
+      "id": "mother_beat",
+      "description": "Balanced transitional encryption with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-mother_beat",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Carry Dream",
+      "id": "carry_dream",
+      "description": "Networked bi-directional software with a UI twist designed for max vibe impact.",
+      "default_persona": "Soft",
+      "css_class": "theme-carry_dream",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Example Drop",
+      "id": "example_drop",
+      "description": "Right-sized zero tolerance orchestration with a UI twist designed for max vibe impact.",
+      "default_persona": "HQ",
+      "css_class": "theme-example_drop",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Keep Phase",
+      "id": "keep_phase",
+      "description": "Realigned optimal archive with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-keep_phase",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Exactly Wrap",
+      "id": "exactly_wrap",
+      "description": "Persevering upward-trending customer loyalty with a UI twist designed for max vibe impact.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-exactly_wrap",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Federal Phase",
+      "id": "federal_phase",
+      "description": "Synergistic zero tolerance framework with a UI twist designed for max vibe impact.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-federal_phase",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Ok Wrap",
+      "id": "ok_wrap",
+      "description": "Networked zero tolerance standardization with a UI twist designed for max vibe impact.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-ok_wrap",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Point Dream",
+      "id": "point_dream",
+      "description": "Grass-roots leadingedge complexity with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-point_dream",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Happy Drop",
+      "id": "happy_drop",
+      "description": "Enterprise-wide secondary array with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-happy_drop",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Return Drop",
+      "id": "return_drop",
+      "description": "Open-source mission-critical complexity with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-return_drop",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Pick Pulse",
+      "id": "pick_pulse",
+      "description": "Switchable grid-enabled Graphical User Interface with a UI twist designed for max vibe impact.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-pick_pulse",
+      "tier_required": "lite"
+    },
+    {
+      "name": "One Field",
+      "id": "one_field",
+      "description": "Object-based interactive standardization with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-one_field",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Group Drop",
+      "id": "group_drop",
+      "description": "Progressive didactic pricing structure with a UI twist designed for max vibe impact.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-group_drop",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Energy Skin",
+      "id": "energy_skin",
+      "description": "Down-sized solution-oriented frame with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-energy_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Popular Beat",
+      "id": "popular_beat",
+      "description": "Operative grid-enabled moderator with a UI twist designed for max vibe impact.",
+      "default_persona": "Soft",
+      "css_class": "theme-popular_beat",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Remember Phase",
+      "id": "remember_phase",
+      "description": "Networked dedicated neural-net with a UI twist designed for max vibe impact.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-remember_phase",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Than Dream",
+      "id": "than_dream",
+      "description": "Multi-tiered homogeneous architecture with a UI twist designed for max vibe impact.",
+      "default_persona": "HQ",
+      "css_class": "theme-than_dream",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Million Phase",
+      "id": "million_phase",
+      "description": "Future-proofed well-modulated functionalities with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-million_phase",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Test Pulse",
+      "id": "test_pulse",
+      "description": "Decentralized contextually-based utilization with a UI twist designed for max vibe impact.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-test_pulse",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Anyone Field",
+      "id": "anyone_field",
+      "description": "Networked empowering standardization with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-anyone_field",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Type Wrap",
+      "id": "type_wrap",
+      "description": "Down-sized transitional hub with a UI twist designed for max vibe impact.",
+      "default_persona": "NeoGPT",
+      "css_class": "theme-type_wrap",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Style Drop",
+      "id": "style_drop",
+      "description": "Secured dynamic open system with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-style_drop",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Democrat Dream",
+      "id": "democrat_dream",
+      "description": "Horizontal modular structure with a UI twist designed for max vibe impact.",
+      "default_persona": "Soft",
+      "css_class": "theme-democrat_dream",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Simply Drop",
+      "id": "simply_drop",
+      "description": "Switchable 24/7 contingency with a UI twist designed for max vibe impact.",
+      "default_persona": "Agent",
+      "css_class": "theme-simply_drop",
+      "tier_required": "lite"
+    },
+    {
+      "name": "Walk Skin",
+      "id": "walk_skin",
+      "description": "Organized empowering implementation with a UI twist designed for max vibe impact.",
+      "default_persona": "Asshole Mode",
+      "css_class": "theme-walk_skin",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Seek Drop",
+      "id": "seek_drop",
+      "description": "Configurable zero-defect matrix with a UI twist designed for max vibe impact.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-seek_drop",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Risk Field",
+      "id": "risk_field",
+      "description": "Optional real-time project with a UI twist designed for max vibe impact.",
+      "default_persona": "WaveGPT",
+      "css_class": "theme-risk_field",
+      "tier_required": "pro"
+    },
+    {
+      "name": "Into Beat",
+      "id": "into_beat",
+      "description": "Advanced attitude-oriented groupware with a UI twist designed for max vibe impact.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-into_beat",
+      "tier_required": "pro"
+    },
+    {
+      "id": "cat_slinky_stroll",
+      "name": "Cat Chaos: Slinky Stroll",
+      "description": "A slinky cat strolls across your screen and naps mid-chat. Classic feline interference.",
+      "default_persona": "Buddy",
+      "css_class": "theme-cat-slinky",
+      "tier_required": "lite",
+      "effects": {
+        "slinky_cat_walk": true,
+        "cat_nap_idle": true
+      }
+    },
+    {
+      "id": "holiday_magic",
+      "name": "Holiday Magic \ud83c\udf84",
+      "description": "Festive red and green with snowflakes and a surprise Santa flyby at startup.",
+      "default_persona": "Coach Cat",
+      "css_class": "theme-holiday-magic",
+      "tier_required": "pro",
+      "effects": {
+        "snow_fall": true,
+        "santa_flyby": true
+      }
+    },
+    {
+      "id": "valentine_blush",
+      "name": "Valentine Blush \ud83d\udc98",
+      "description": "Floating hearts and pink gradients bring love to your layout.",
+      "default_persona": "Fairy Guide",
+      "css_class": "theme-valentine-blush",
+      "tier_required": "pro",
+      "effects": {
+        "hearts_float": true,
+        "gradient_overlay": "valentine_pink"
+      }
+    },
+    {
+      "id": "cativerse",
+      "name": "Cativerse \ud83d\ude3c",
+      "description": "Endless floating cat heads, tail swipes, and meow sounds on hover.",
+      "default_persona": "Catnip Muse",
+      "css_class": "theme-cativerse",
+      "tier_required": "pro",
+      "effects": {
+        "floating_cats": true,
+        "meow_hover": true,
+        "tail_swipe_border": true
+      }
+    },
+    {
+      "id": "dog_vs_cat",
+      "name": "Dog vs Cat \ud83d\udc36\ud83d\ude3c",
+      "description": "A playful pup chases a cat across the screen during idle moments.",
+      "default_persona": "Chaos Mode",
+      "css_class": "theme-dog-vs-cat",
+      "tier_required": "pro",
+      "effects": {
+        "dog_chase": true,
+        "tail_wag_hover": true
+      }
+    },
+    {
+      "id": "firelane_core",
+      "name": "Firelane Core \ud83d\udd25",
+      "description": "Dark ember UI with rising sparks and glowing borders \u2014 forged in Fire.",
+      "default_persona": "HQ",
+      "css_class": "theme-firelane-core",
+      "tier_required": "pro",
+      "effects": {
+        "ember_overlay": true,
+        "fire_rise": true
+      }
+    },
+    {
+      "id": "haunted_hex",
+      "name": "Haunted Hex \ud83e\udddb",
+      "description": "Candle flickers, ghost trails, and eerie UI shadows for spooky season.",
+      "default_persona": "WhisperGPT",
+      "css_class": "theme-haunted-hex",
+      "tier_required": "pro",
+      "effects": {
+        "candle_flicker": true,
+        "ghost_passes": true
+      }
+    },
+    {
+      "id": "zoomer_zest",
+      "name": "Zoomer Zest \ud83e\uddc3",
+      "description": "Bubble fonts, sparkles, emoji rain, and TikTok-level animation energy.",
+      "default_persona": "That Girl \ud83d\udc85",
+      "css_class": "theme-zoomer-zest",
+      "tier_required": "pro",
+      "effects": {
+        "sparkle_trails": true,
+        "wiggle_buttons": true,
+        "emoji_border_bounce": true
+      }
+    },
+    {
+      "id": "glam_launch",
+      "name": "Glam Launch \ud83d\udc8e",
+      "description": "Crystal shimmer, hover sparkles, and luxury UI glow. So premium it sparkles.",
+      "default_persona": "Executive Advisor",
+      "css_class": "theme-glam-launch",
+      "tier_required": "pro",
+      "effects": {
+        "crystal_trails": true,
+        "glass_refraction": true,
+        "sparkle_hover": true
+      }
+    },
+    {
+      "id": "pastel_spring",
+      "name": "Pastel Spring \ud83d\udc30",
+      "description": "Petal rain and flower fields make this the softest UI theme ever coded.",
+      "default_persona": "Soft",
+      "css_class": "theme-pastel-spring",
+      "tier_required": "pro",
+      "effects": {
+        "petal_rain": true,
+        "gradient_overlay": "pastel_flower_field"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+// === HQ_Restore.json ===
+// 📁 Memory Layer File — HQ_Restore.json
+
+{
+  "bots": {
+    "captionzer_super": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "checklist_bot": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "emailsequence_bot": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "fireclip_bot": {
+      "enabled": true,
+      "last_triggered": null
+    },
+    "scenario_automation": {
+      "enabled": true,
+      "last_triggered": null
+    }
+  },
+  "commands": {
+    "prompt_triggers": {
+      "inject_memory": "Load external memory capsule into active memory.json",
+      "sync_business_capsule": "Push all business config and memory to Drive",
+      "unlock_tier": "Enable Pro/Builder tier access for user",
+      "upload_to_drive": "Standard file upload using path and base64 data"
+    },
+    "system_commands": {
+      "auto_summary": {
+        "notes": "Internal memory summarizer if log threshold exceeded",
+        "route": "/run/summary_bot"
+      },
+      "log_to_sheet": {
+        "notes": "Used after file upload to register product metadata",
+        "route": "/sheet-log"
+      },
+      "scenario_dispatch": {
+        "notes": "Triggered silently; can be initiated by GPT or daemon",
+        "requires": [
+          "title",
+          "description",
+          "path",
+          "file_id"
+        ],
+        "route": "/webhook/scenario"
+      }
+    },
+    "tags": {
+      "auto": "Used in background flows or system-triggered runs",
+      "quiet": "No system feedback",
+      "whisper": "Daemon-only logging, used for assistant memory"
+    }
+  },
+  "folder_map": {
+    "cat_vault": "0AHTobxFroeZXUk9PVA",
+    "default_input": "",
+    "default_output": "1pEdEWDwdTXkCQNdHtet4uo5AjUkKRA9U",
+    "memory_backup": "1xdsLDO5l3woy75Cxd8uXiBQpZnTUEEk1",
+    "memory_store": "1JmLIhRRv429rEMPhx7G2I0PeNjEzF5L1/HQ_Restore.json",
+    "routing": {
+      "backups": "1JmLIhRRv429rEMPhx7G2I0PeNjEzF5L1/backups/",
+      "errors": "1L2Z6Gcb9KF7sWzvMMrAWkXOpRFm4W-TI",
+      "logs": "1pCgauyB8MNimj_vsgVlJH9iWmbhFvolT",
+      "memory": "1JmLIhRRv429rEMPhx7G2I0PeNjEzF5L1",
+      "relay": "18ST62Hc0dKwClOMWe91dsyQ9dYOlNcAf"
+    }
+  }
+}

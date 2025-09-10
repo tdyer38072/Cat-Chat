@@ -1,0 +1,7 @@
+{
+  "lane_name": "CanvaInferno",
+  "description": "Curated Canva links auto-packaged and pushed to FuelDrop.",
+  "input_fields": [
+    { "id": "niche", "label": "Niche", "type": "text", "required": true }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "completion": 100,
+  "last_updated": "2025-01-01",
+  "reviewers": ["native_speaker"],
+  "notes": "Master language - all translations based on this",
+  "cultural_adaptations": [],
+  "technical_terms": {
+    "CAT CHAT": "Keep as brand name",
+    "FireLane": "Keep as product name",
+    "plugin": "Use 'plugin' universally"
+  }
+}

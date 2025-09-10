@@ -1,0 +1,6 @@
+# Multi-Modal AI Dependencies
+Pillow>=10.0.0          # Image processing
+opencv-python>=4.8.0    # Video processing
+numpy>=1.24.0           # Image/video array operations
+
+# Existing CAT CHAT requirements remain the same

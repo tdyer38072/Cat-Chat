@@ -1,0 +1,11 @@
+{
+  "lane_name": "FlameStopper",
+  "description": "Generate short-form caption lines that stop the scroll",
+  "input_fields": [
+    { "id": "topic", "label": "Topic", "type": "text", "required": true },
+    { "id": "tone", "label": "Tone / Emotion", "type": "dropdown", "options": ["Bold", "Curious", "Controversial", "Funny", "Emotional"], "default": "Bold" },
+    { "id": "style", "label": "Line Style", "type": "dropdown", "options": ["1-liner", "Callout", "Question", "List Opener"], "default": "1-liner" },
+    { "id": "count", "label": "Number of Lines", "type": "dropdown", "options": ["3", "5", "7"], "default": "5" },
+    { "id": "output_format", "label": "Export Format", "type": "dropdown", "options": ["txt", "csv"], "default": "txt" }
+  ]
+}

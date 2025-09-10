@@ -1,0 +1,393 @@
+/* Enhanced Chat Input - Claude + OpenAI Inspired Design */
+
+.enhanced-chat-input-container {
+  position: relative;
+  padding: 16px 24px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+}
+
+.drag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(59, 130, 246, 0.05);
+  border: 2px dashed #3b82f6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  margin: 8px;
+}
+
+.drag-content {
+  text-align: center;
+  color: #3b82f6;
+}
+
+.drag-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.enhanced-chat-input {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 24px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.enhanced-chat-input:not(.disabled):hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.enhanced-chat-input:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.enhanced-chat-input.expanded {
+  border-radius: 16px;
+}
+
+.enhanced-chat-input.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.enhanced-chat-input.drag-over {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.02);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 16px;
+  gap: 12px;
+  min-height: 56px;
+}
+
+/* Plus/Attachment Button (Claude-style) */
+.attachment-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.attachment-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  color: #374151;
+  transform: scale(1.05);
+}
+
+.attachment-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Textarea Container */
+.textarea-container {
+  flex: 1;
+  position: relative;
+}
+
+.main-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2937;
+  font-family: inherit;
+  min-height: 24px;
+  max-height: 200px;
+  padding: 6px 0;
+}
+
+.main-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.main-textarea:disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.char-count {
+  position: absolute;
+  bottom: -20px;
+  right: 0;
+  font-size: 12px;
+  color: #9ca3af;
+  background: white;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Right Controls */
+.input-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Voice Button (OpenAI-style) */
+.voice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.voice-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.voice-btn.recording {
+  background: #dc2626;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+.voice-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Send Button */
+.send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.send-btn.active {
+  background: #1f2937;
+  color: white;
+}
+
+.send-btn.active:hover {
+  background: #111827;
+  transform: scale(1.05);
+}
+
+.send-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Features Bar (when expanded) */
+.features-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 12px;
+  border-top: 1px solid #f3f4f6;
+  background: #fafafa;
+}
+
+.left-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-hints {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-action {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: none;
+  background: white;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.15s ease;
+}
+
+.quick-action:hover:not(:disabled) {
+  background: #f9fafb;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.quick-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Voice Recording Indicator */
+.voice-recording-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fef2f2;
+  border-top: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.recording-animation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #dc2626;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.stop-recording {
+  padding: 4px 12px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.stop-recording:hover {
+  background: #b91c1c;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enhanced-chat-input-container {
+    padding: 12px 16px;
+  }
+  
+  .features-bar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  
+  .quick-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .main-textarea {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .enhanced-chat-input {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .main-textarea {
+    color: #f9fafb;
+  }
+  
+  .main-textarea::placeholder {
+    color: #6b7280;
+  }
+  
+  .attachment-btn,
+  .voice-btn,
+  .send-btn:not(.active) {
+    color: #9ca3af;
+  }
+  
+  .attachment-btn:hover:not(:disabled),
+  .voice-btn:hover:not(:disabled) {
+    background: #374151;
+    color: #d1d5db;
+  }
+  
+  .features-bar {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .quick-action {
+    background: #1f2937;
+    color: #9ca3af;
+    border-color: #374151;
+  }
+  
+  .quick-action:hover:not(:disabled) {
+    background: #374151;
+    color: #d1d5db;
+  }
+}

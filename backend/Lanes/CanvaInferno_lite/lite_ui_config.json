@@ -1,0 +1,65 @@
+{
+  "id": "canva_inferno_lite",
+  "name": "CanvaInferno Lite",
+  "description": "FREE Instagram automation - Get a taste of content empire building! (Limited to 10 designs)",
+  "price": 0.00,
+  "license": "personal_use_only",
+  "category": "Content Creation",
+  "container_required": false,
+  "chat_driven": true,
+  "form_fields": [],
+  "is_gateway_product": true,
+  "upgrade_target": "canva_inferno_pro",
+  "limitations_notice": {
+    "title": "🔥 CanvaInferno Lite - FREE Taste of Empire Building",
+    "content": [
+      "✨ Experience the magic of chat-driven Canva automation",
+      "📱 Create up to 10 Instagram posts automatically", 
+      "🎨 Apply basic brand colors and messaging",
+      "🚀 See how conversations become content",
+      "",
+      "🔒 LITE LIMITATIONS:",
+      "• Maximum 10 designs per session",
+      "• Instagram posts only (no TikTok, LinkedIn, etc.)",
+      "• Basic brand application (3 colors max)",
+      "• No resale bundle generation",
+      "• No memory system for reuse",
+      "",
+      "💎 UPGRADE TO PRO FOR:",
+      "• Unlimited designs (100+ per session)",
+      "• All platforms + video templates", 
+      "• Template empire building ($1000+ monthly potential)",
+      "• Memory system + 24/7 automation",
+      "• Commercial resale rights"
+    ]
+  },
+  "upgrade_triggers": [
+    "When user hits 10 design limit",
+    "When user asks for other platforms",
+    "When user asks about resale/bundles", 
+    "When user wants to save briefs",
+    "When user requests video templates"
+  ],
+  "chat_prompts": [
+    "Create 10 Instagram posts for my coffee shop",
+    "Make 5 fitness motivation posts with blue and orange colors",
+    "Generate Instagram content for my bakery business",
+    "Create 8 motivational quotes for my coaching brand",
+    "Make Instagram posts for my photography business"
+  ],
+  "affiliate_integrations": [
+    {
+      "service": "google_workspace",
+      "trigger": "shared_drive_automation",
+      "commission": "20% monthly recurring",
+      "required_for": ["agency_automation", "team_collaboration", "enterprise_features"]
+    }
+  ],
+  "promotional_hooks": [
+    "🔥 FREE forever - No hidden fees",
+    "💎 Upgrade path to $1000+ monthly potential",
+    "📱 Perfect for small business testing",
+    "🚀 Gateway to content empire building",
+    "⚡ Instant results in minutes"
+  ]
+}

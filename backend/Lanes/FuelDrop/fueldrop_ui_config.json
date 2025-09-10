@@ -1,0 +1,8 @@
+{
+  "lane_name": "FuelDrop",
+  "description": "Auto-publish your product to Gumroad with one push.",
+  "input_fields": [
+    { "id": "zip_path", "label": "ZIP File Path", "type": "text", "required": true },
+    { "id": "metadata", "label": "Product Metadata (JSON)", "type": "textarea", "required": true }
+  ]
+}

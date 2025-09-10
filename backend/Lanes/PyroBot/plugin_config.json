@@ -1,0 +1,6 @@
+{
+  "default_plugin": "elevenlabs",
+  "elevenlabs_api_key": "",
+  "openai_api_key": "",
+  "claude_api_key": ""
+}

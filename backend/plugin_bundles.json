@@ -1,0 +1,231 @@
+{
+  "bundles": {
+    "creator_pack": {
+      "name": "Creator Pack",
+      "description": "Essential tools for content creators and knowledge workers",
+      "plugins": ["notion", "airtable", "dropbox", "obsidian", "roam"],
+      "price": 19.99,
+      "tier_required": "lite",
+      "features": [
+        "Full access to 5 creator plugins",
+        "Unlimited syncing",
+        "Premium templates"
+      ]
+    },
+    "automation_pack": {
+      "name": "Automation Pack",
+      "description": "Automate your workflow with powerful integrations",
+      "plugins": ["make", "zapier", "webflow"],
+      "price": 29.99,
+      "tier_required": "lite",
+      "features": [
+        "Connect to 1000+ apps",
+        "Unlimited workflows",
+        "Custom webhooks"
+      ]
+    },
+    "communication_pack": {
+      "name": "Communication Pack",
+      "description": "Connect with your team and community",
+      "plugins": ["slack", "discord", "telegram"],
+      "price": 14.99,
+      "tier_required": "lite",
+      "features": [
+        "Multi-platform messaging",
+        "Bot integrations",
+        "Team collaboration"
+      ]
+    },
+    "payment_pack": {
+      "name": "Payment Pack",
+      "description": "Accept payments and manage transactions",
+      "plugins": ["stripe", "paypal", "square"],
+      "price": 39.99,
+      "tier_required": "pro",
+      "features": [
+        "Payment processing",
+        "Subscription management",
+        "Invoice generation"
+      ]
+    },
+    "marketing_pack": {
+      "name": "Marketing Pack",
+      "description": "Reach your audience with email and SMS",
+      "plugins": ["mailchimp", "sendgrid", "twilio"],
+      "price": 24.99,
+      "tier_required": "lite",
+      "features": [
+        "Email campaigns",
+        "SMS marketing",
+        "Analytics dashboard"
+      ]
+    },
+    "developer_pack": {
+      "name": "Developer Pack",
+      "description": "Version control and CI/CD tools",
+      "plugins": ["github", "gitlab", "bitbucket"],
+      "price": 19.99,
+      "tier_required": "lite",
+      "features": [
+        "Repository management",
+        "CI/CD pipelines",
+        "Code review tools"
+      ]
+    },
+    "design_pack": {
+      "name": "Design Pack",
+      "description": "Professional design and creative tools",
+      "plugins": ["figma", "canva", "adobe"],
+      "price": 34.99,
+      "tier_required": "pro",
+      "features": [
+        "Design collaboration",
+        "Template library",
+        "Export to multiple formats"
+      ]
+    },
+    "media_pack": {
+      "name": "Media Pack",
+      "description": "Video hosting and streaming platforms",
+      "plugins": ["youtube", "vimeo", "twitch"],
+      "price": 24.99,
+      "tier_required": "lite",
+      "features": [
+        "Video upload automation",
+        "Analytics integration",
+        "Stream management"
+      ]
+    },
+    "ecommerce_pack": {
+      "name": "E-commerce Pack",
+      "description": "Sell online with leading platforms",
+      "plugins": ["shopify", "woocommerce", "etsy"],
+      "price": 49.99,
+      "tier_required": "pro",
+      "features": [
+        "Product management",
+        "Order processing",
+        "Inventory sync"
+      ]
+    },
+    "scheduling_pack": {
+      "name": "Scheduling Pack",
+      "description": "Meeting and appointment management",
+      "plugins": ["calendly", "zoom", "teams"],
+      "price": 19.99,
+      "tier_required": "lite",
+      "features": [
+        "Calendar integration",
+        "Automated scheduling",
+        "Meeting recordings"
+      ]
+    },
+    "crm_pack": {
+      "name": "CRM Pack",
+      "description": "Customer relationship management tools",
+      "plugins": ["hubspot", "salesforce", "pipedrive"],
+      "price": 59.99,
+      "tier_required": "pro",
+      "features": [
+        "Contact management",
+        "Sales pipeline",
+        "Marketing automation"
+      ]
+    },
+    "analytics_pack": {
+      "name": "Analytics Pack",
+      "description": "Track and analyze your data",
+      "plugins": ["google_analytics", "mixpanel", "segment"],
+      "price": 29.99,
+      "tier_required": "lite",
+      "features": [
+        "Event tracking",
+        "Custom dashboards",
+        "Data export"
+      ]
+    },
+    "project_pack": {
+      "name": "Project Management Pack",
+      "description": "Manage projects and tasks efficiently",
+      "plugins": ["jira", "trello", "asana"],
+      "price": 24.99,
+      "tier_required": "lite",
+      "features": [
+        "Task management",
+        "Team collaboration",
+        "Progress tracking"
+      ]
+    },
+    "ai_pack": {
+      "name": "AI Pack",
+      "description": "Advanced AI and LLM integrations",
+      "plugins": ["anthropic", "cohere"],
+      "price": 79.99,
+      "tier_required": "pro",
+      "features": [
+        "Multiple AI models",
+        "Advanced prompting",
+        "Custom fine-tuning"
+      ]
+    },
+    "cloud_pack": {
+      "name": "Cloud Pack",
+      "description": "Cloud infrastructure and services",
+      "plugins": ["aws", "gcp", "azure"],
+      "price": 99.99,
+      "tier_required": "agency",
+      "features": [
+        "Multi-cloud support",
+        "Resource management",
+        "Cost optimization"
+      ]
+    },
+    "database_pack": {
+      "name": "Database Pack",
+      "description": "Database connectivity and management",
+      "plugins": ["mongodb", "postgresql", "mysql"],
+      "price": 39.99,
+      "tier_required": "pro",
+      "features": [
+        "Direct database access",
+        "Query builder",
+        "Data migration tools"
+      ]
+    },
+    "infrastructure_pack": {
+      "name": "Infrastructure Pack",
+      "description": "Caching, search, and messaging infrastructure",
+      "plugins": ["redis", "elasticsearch", "kafka"],
+      "price": 49.99,
+      "tier_required": "agency",
+      "features": [
+        "High-performance caching",
+        "Full-text search",
+        "Event streaming"
+      ]
+    }
+  },
+  "mega_bundles": {
+    "ultimate_creator": {
+      "name": "Ultimate Creator Bundle",
+      "description": "Everything you need for content creation",
+      "bundles": ["creator_pack", "design_pack", "media_pack"],
+      "price": 69.99,
+      "savings": 20
+    },
+    "business_pro": {
+      "name": "Business Pro Bundle",
+      "description": "Complete business automation suite",
+      "bundles": ["automation_pack", "crm_pack", "analytics_pack", "payment_pack"],
+      "price": 129.99,
+      "savings": 35
+    },
+    "developer_suite": {
+      "name": "Developer Suite",
+      "description": "Full stack development toolkit",
+      "bundles": ["developer_pack", "cloud_pack", "database_pack", "infrastructure_pack"],
+      "price": 199.99,
+      "savings": 50
+    }
+  }
+}

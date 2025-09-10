@@ -1,0 +1,27 @@
+{
+  "affiliate_links": {
+    "docx": {
+      "description": "Style this instantly in Designrr using their Kindle-friendly template.",
+      "cta": "Import into Designrr",
+      "url": "https://designrr.io/"
+    },
+    "pdf": {
+      "description": "Turn this into a flipbook or printable guide using Canva.",
+      "cta": "Open in Canva",
+      "url": "https://canva.com/"
+    },
+    "epub": {
+      "description": "Publish this to Amazon Kindle using KDP tools.",
+      "cta": "Go to KDP",
+      "url": "https://kdp.amazon.com/en_US/"
+    },
+    "txt": {
+      "description": "Paste this into your social planner or carousel designer.",
+      "cta": "Use with ContentStudio",
+      "url": "https://contentstudio.io/"
+    }
+  },
+  "display_rule": "per_export",
+  "show_affiliate_disclaimer": true,
+  "legal_notice": "Some export destinations may include affiliate links. We may earn a commission if you use them. Your price remains the same."
+}

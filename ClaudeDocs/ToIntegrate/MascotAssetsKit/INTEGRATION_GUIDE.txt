@@ -1,0 +1,22 @@
+# 😺 CAT CHAT Mascot Assets Kit
+
+This package includes mascot asset folders for:
+- cat_chat_orange (Main mascot)
+- firebot_red (Automation mascot)
+- pyrobot_mech (Coder/daemon mascot)
+
+## Usage
+
+### App Icons
+- Place `icon.png` into Electron build config to replace the default app icon.
+
+### Emoji / Sticker Packs
+- Export mascot images to PNG (128x128, 256x256, 512x512) for Discord/Slack.
+- Export to WebP for Telegram stickers.
+
+### React Components
+- Each mascot can be imported as an SVG/React component for frontend animations.
+- Idle, typing, and loading states can be animated with Framer Motion or Lottie.
+
+---
+This is the starter skeleton. Populate folders with your mascot PNG/SVGs.

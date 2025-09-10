@@ -1,0 +1,9 @@
+{
+  "name": "MacroTest",
+  "plugin": "openai",
+  "task_weight": "light",
+  "payload": {
+    "prompt": "This is a test macro execution.",
+    "temperature": 0.5
+  }
+}

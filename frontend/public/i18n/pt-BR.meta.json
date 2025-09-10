@@ -1,0 +1,27 @@
+{
+  "status": "needs_review",
+  "completion": 100,
+  "last_updated": "2025-01-01",
+  "reviewers": [],
+  "notes": "Brazilian Portuguese - uses informal 'você' vs Portugal's formal approach",
+  "cultural_adaptations": [
+    "Using Brazilian informal style with 'você' instead of Portuguese formal 'vós'",
+    "Brazilian terminology: 'aplicativo' vs Portuguese 'aplicação'",
+    "More casual tone appropriate for Brazilian tech users"
+  ],
+  "technical_terms": {
+    "CAT CHAT": "Keep as brand name",
+    "FireLane": "Translated as 'Trilha' (track/lane) - more natural in Brazilian Portuguese",
+    "plugin": "Keep as 'plugin' - widely understood in Brazilian tech",
+    "API": "Keep as 'API da' (feminine article used in Brazil)",
+    "backend": "Keep English term - standard in Brazilian tech"
+  },
+  "regional_differences": {
+    "from_portugal": [
+      "More informal pronouns (você vs vós)",
+      "Different technical vocabulary",
+      "Casual tone vs formal European Portuguese",
+      "Brazilian tech terminology preferences"
+    ]
+  }
+}

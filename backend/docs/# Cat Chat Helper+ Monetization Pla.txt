@@ -1,0 +1,31 @@
+# Cat Chat Helper+ Monetization Plan
+
+## Plan Structure
+
+### ⚡ Instant-Fix Rescue Plan — $9/month
+- Available only when an issue happens
+- One-click upgrade at the moment of error
+- Features:
+  - Immediate Auto-Fixes & Patches
+  - Automatic Backups + Rollback Protection
+  - Guided help for common issues ("how do I…" support)
+- **Special Price:** $9/month if upgraded instantly
+
+---
+
+### 🔒 Helper+ Standard Plan — $19/month
+- Available anytime (after the fact)
+- Features:
+  - Auto-Fixes & Patches
+  - Automatic Backups + Rollback
+  - Guided help
+  - Ongoing support & stability updates
+  - Priority notifications for new fixes/features
+- **Price:** $19/month (cancel anytime)
+
+---
+
+## Strategy
+- Default anchor price: **$19/month**
+- Urgency upgrade path: **$9/month instant deal**
+- Same features across both — urgency drives adoption

@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "check_interval": 60,
+  "max_history": 1000,
+  "behaviors": {
+    "greeting": {
+      "enabled": true,
+      "schedule": "daily",
+      "time": "09:00"
+    },
+    "memory_cleanup": {
+      "enabled": true,
+      "schedule": "weekly",
+      "day": "sunday",
+      "time": "03:00"
+    },
+    "plugin_health": {
+      "enabled": true,
+      "schedule": "hourly"
+    }
+  },
+  "triggers": {
+    "memory_full": {
+      "condition": "memory_entries > 9000",
+      "action": "cleanup_memory"
+    },
+    "idle_timeout": {
+      "condition": "idle_time > 3600",
+      "action": "enter_sleep_mode"
+    }
+  }
+}

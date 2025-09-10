@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FireClip</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #1b1b1b, #2b2b2b);
+      color: #fefefe;
+      padding: 2rem;
+      max-width: 960px;
+      margin: auto;
+    }
+    .titlebar {
+      display: flex;
+      justify-content: start;
+      margin-bottom: 1.5rem;
+    }
+    .dot {
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #28c840; }
+    h1 {
+      font-size: 2.3rem;
+      text-align: center;
+      background: linear-gradient(to right, orange, red);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 260px; }
+    input, select, button {
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 1rem;
+      background: linear-gradient(to right, #ff7a00, #ff4500);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff7a00;
+    }
+    button:hover {
+      box-shadow: 0 0 12px #ff4500;
+    }
+    .prompt-group input {
+      margin-bottom: 0.5rem;
+    }
+    .disclaimer {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #999;
+    }
+    .output-path {
+      font-size: 0.85rem;
+      color: #ccc;
+      margin-top: 0.4rem;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+  </div>
+
+  <h1>🔥 FireClip — Batch Video Generator</h1>
+
+  <div class="prompt-group">
+    <label>Enter up to 10 prompts:</label>
+    <div id="promptContainer"></div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <label>Scene Duration:</label>
+      <select id="duration">
+        <option>5</option><option>10</option><option>15</option>
+        <option>20</option><option>30</option>
+      </select>
+    </div>
+    <div class="col">
+      <label>Resolution:</label>
+      <select id="resolution">
+        <option>1080p</option><option>720p</option>
+      </select>
+    </div>
+    <div class="col">
+      <label>TTS Plugin:</label>
+      <select id="plugin">
+        <option value="elevenlabs">ElevenLabs</option>
+        <option value="openai">OpenAI</option>
+        <option value="claude">Claude</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+    <div class="col">
+      <label>Enhance Prompt w/ AI:</label>
+      <select id="enhance">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <button onclick="selectFolder()">📁 Select Output Folder</button>
+      <div id="outputPath" class="output-path">No folder selected</div>
+    </div>
+    <div class="col">
+      <button id="runBtn" onclick="runBatch()" disabled>🔥 Run FireClip Batch</button>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    All jobs will be saved to selected folder.<br/>
+    Each video will include a matching prompt text file.
+  </div>
+
+  <script>
+    const promptContainer = document.getElementById("promptContainer");
+    const runBtn = document.getElementById("runBtn");
+    const outputPathDisplay = document.getElementById("outputPath");
+    let outputFolder = null;
+
+    for (let i = 0; i < 10; i++) {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = `Prompt ${i + 1}`;
+      input.id = `prompt${i}`;
+      promptContainer.appendChild(input);
+    }
+
+    async function selectFolder() {
+      outputFolder = await window.fireclipAPI.selectFolder();
+      outputPathDisplay.innerText = outputFolder || "No folder selected";
+      runBtn.disabled = !outputFolder;
+    }
+
+    async function runBatch() {
+      const resolution = document.getElementById("resolution").value;
+      const duration = parseInt(document.getElementById("duration").value);
+      const plugin = document.getElementById("plugin").value;
+      const enhance = document.getElementById("enhance").value === "yes";
+
+      const prompts = [];
+      for (let i = 0; i < 10; i++) {
+        const val = document.getElementById(`prompt${i}`).value.trim();
+        if (val !== "") prompts.push(val);
+      }
+      if (!prompts.length || !outputFolder) return alert("Fill prompts and select folder.");
+
+      for (let i = 0; i < prompts.length; i++) {
+        const filename = `job_${Date.now()}_${i}.json`;
+        const job = {
+          prompt: prompts[i],
+          resolution,
+          duration,
+          plugin,
+          enhance,
+          output: outputFolder
+        };
+        await window.fireclipAPI.saveJobFile(filename, job);
+      }
+
+      alert(`✅ ${prompts.length} job(s) queued.`);
+    }
+  </script>
+</body>
+</html>
