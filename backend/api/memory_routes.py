@@ -98,42 +98,16 @@ def memory_search():
 
 @memory_bp.route('/analytics')
 def memory_analytics():
-    """Comprehensive memory system analytics"""
+    """Comprehensive memory system analytics including ethical AI metrics"""
     try:
-        enhanced_memory = current_app.config.get('ENHANCED_MEMORY')
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
         
-        if not enhanced_memory:
-            return jsonify({
-                "error": "Enhanced memory not available"
-            }), 503
+        # Get comprehensive statistics including ethical metrics
+        analytics = memory_service.get_memory_stats()
+        analytics['timestamp'] = datetime.now().isoformat()
         
-        # Get comprehensive statistics
-        analytics = enhanced_memory.get_comprehensive_stats()
-        
-        # Add system-level analytics
-        system_analytics = {
-            "timestamp": datetime.now().isoformat(),
-            "system_type": "enhanced_memory",
-            "capabilities": {
-                "semantic_search": enhanced_memory.enhanced_available,
-                "vector_memory": hasattr(enhanced_memory.memory_manager, 'vector_memory') if enhanced_memory.memory_manager else False,
-                "consolidation": hasattr(enhanced_memory.memory_manager, 'consolidator') if enhanced_memory.memory_manager else False,
-                "background_processing": hasattr(enhanced_memory.memory_manager, 'background_processor') if enhanced_memory.memory_manager else False
-            }
-        }
-        
-        # Combine analytics
-        full_analytics = {
-            "system": system_analytics,
-            "memory_stats": analytics,
-            "enhanced_features": {
-                "archival_system": enhanced_memory.archival_manager is not None,
-                "backup_system": enhanced_memory.backup_system is not None,
-                "quality_controller": hasattr(enhanced_memory.memory_manager, 'quality_controller') if enhanced_memory.memory_manager else False
-            }
-        }
-        
-        return jsonify(full_analytics)
+        return jsonify(analytics)
         
     except Exception as e:
         logger.error(f"Memory analytics error: {e}")
@@ -482,32 +456,14 @@ def storage_options():
 
 @memory_bp.route('/status')
 def memory_status():
-    """Get current memory system status"""
+    """Get current memory system status including ethical AI protection"""
     try:
-        enhanced_memory = current_app.config.get('ENHANCED_MEMORY')
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
         
-        if not enhanced_memory:
-            return jsonify({
-                "status": "unavailable",
-                "enhanced_memory": False,
-                "message": "Enhanced memory system not initialized"
-            })
-        
-        # Get basic status information
-        status_data = {
-            "status": "active",
-            "enhanced_memory": True,
-            "timestamp": datetime.now().isoformat(),
-            "memory_manager_type": enhanced_memory.memory_manager.__class__.__name__ if enhanced_memory.memory_manager else None,
-            "enhanced_available": enhanced_memory.enhanced_available,
-            "services": {
-                "vector_memory": hasattr(enhanced_memory.memory_manager, 'vector_memory') if enhanced_memory.memory_manager else False,
-                "consolidator": hasattr(enhanced_memory.memory_manager, 'consolidator') if enhanced_memory.memory_manager else False,
-                "background_processor": hasattr(enhanced_memory.memory_manager, 'background_processor') if enhanced_memory.memory_manager else False,
-                "archival_manager": enhanced_memory.archival_manager is not None,
-                "backup_system": enhanced_memory.backup_system is not None
-            }
-        }
+        # Get comprehensive status including ethical protection
+        status_data = memory_service.get_status()
+        status_data['timestamp'] = datetime.now().isoformat()
         
         return jsonify(status_data)
         
@@ -516,4 +472,138 @@ def memory_status():
         return jsonify({
             "error": str(e),
             "status": "error"
+        }), 500
+
+@memory_bp.route('/ethical/protection')
+def ethical_protection_status():
+    """Get ethical AI protection status and metrics"""
+    try:
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
+        
+        protection_status = memory_service.get_ethical_protection_status()
+        protection_status['timestamp'] = datetime.now().isoformat()
+        
+        return jsonify(protection_status)
+        
+    except Exception as e:
+        logger.error(f"Ethical protection status error: {e}")
+        return jsonify({
+            "error": str(e),
+            "protection_status": "error"
+        }), 500
+
+@memory_bp.route('/ethical/catification')
+def catification_history():
+    """Get catification trigger history"""
+    try:
+        user_id = request.args.get('user_id', 'default')
+        limit = int(request.args.get('limit', 20))
+        
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
+        
+        catifications = memory_service.get_catification_history(user_id, limit)
+        
+        return jsonify({
+            "user_id": user_id,
+            "catifications": catifications,
+            "total": len(catifications),
+            "timestamp": datetime.now().isoformat()
+        })
+        
+    except ValueError as e:
+        return jsonify({
+            "error": "Invalid parameter",
+            "message": str(e)
+        }), 400
+    except Exception as e:
+        logger.error(f"Catification history error: {e}")
+        return jsonify({
+            "error": str(e),
+            "message": "Failed to get catification history"
+        }), 500
+
+@memory_bp.route('/ethical/sentiment-stats')
+def sentiment_controller_stats():
+    """Get granular sentiment controller statistics"""
+    try:
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
+        
+        if not memory_service.enhanced_available or not memory_service.enhanced_memory:
+            return jsonify({
+                "error": "Enhanced memory not available",
+                "sentiment_controller_active": False
+            }), 503
+        
+        if not hasattr(memory_service.enhanced_memory, 'sentiment_controller') or not memory_service.enhanced_memory.sentiment_controller:
+            return jsonify({
+                "error": "Sentiment controller not initialized",
+                "sentiment_controller_active": False
+            }), 503
+        
+        # Get comprehensive sentiment controller stats
+        controller = memory_service.enhanced_memory.sentiment_controller
+        stats = {
+            "sentiment_controller_active": True,
+            "controller_stats": controller.get_stats(),
+            "ethical_impact_report": controller.get_ethical_impact_report(),
+            "catification_stats": memory_service.enhanced_memory.get_catification_stats(),
+            "timestamp": datetime.now().isoformat()
+        }
+        
+        return jsonify(stats)
+        
+    except Exception as e:
+        logger.error(f"Sentiment controller stats error: {e}")
+        return jsonify({
+            "error": str(e),
+            "sentiment_controller_active": False
+        }), 500
+
+@memory_bp.route('/ethical/simulate-catification', methods=['POST'])
+def simulate_catification():
+    """Simulate catification triggers for testing (development only)"""
+    try:
+        data = request.get_json() or {}
+        test_message = data.get('message', 'I love you so much, you understand me better than anyone')
+        user_id = data.get('user_id', 'test_user')
+        
+        from services.memory_service import get_memory_service
+        memory_service = get_memory_service()
+        
+        if not memory_service.enhanced_available or not memory_service.enhanced_memory:
+            return jsonify({
+                "error": "Enhanced memory not available"
+            }), 503
+        
+        if not hasattr(memory_service.enhanced_memory, 'sentiment_controller') or not memory_service.enhanced_memory.sentiment_controller:
+            return jsonify({
+                "error": "Sentiment controller not initialized"
+            }), 503
+        
+        # Test the sentiment controller
+        controller = memory_service.enhanced_memory.sentiment_controller
+        decision = controller.should_remember_sentiment(test_message, [], user_id)
+        
+        return jsonify({
+            "test_message": test_message,
+            "user_id": user_id,
+            "sentiment_decision": {
+                "should_remember": decision.should_remember,
+                "conversation_type": decision.conversation_type.value,
+                "attachment_risks": decision.attachment_risks,
+                "final_weight": decision.final_weight,
+                "reasoning": decision.reasoning,
+                "catification_trigger": decision.catification_trigger
+            },
+            "timestamp": datetime.now().isoformat()
+        })
+        
+    except Exception as e:
+        logger.error(f"Catification simulation error: {e}")
+        return jsonify({
+            "error": str(e),
+            "message": "Simulation failed"
         }), 500

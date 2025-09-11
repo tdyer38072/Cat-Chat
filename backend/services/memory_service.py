@@ -89,21 +89,31 @@ class MemoryService:
             logger.warning(f"⚠️ Table creation failed: {e}")
     
     def add_conversation_turn(self, user_message: str, ai_response: str, 
-                            user_id: str = "default", metadata: Dict = None) -> bool:
-        """Add conversation turn to memory"""
+                            user_id: str = "default", metadata: Dict = None, persona_id: str = "default") -> Dict:
+        """Add conversation turn to memory with ethical AI protection"""
         try:
             with self.lock:
-                # Try enhanced memory first
+                # Try enhanced memory first (now with ethical protection)
                 if self.enhanced_available and self.enhanced_memory:
                     try:
-                        result = self.enhanced_memory.add_conversation_turn(
-                            user_message, ai_response, user_id, metadata or {}
+                        # Use the new process_response method with ethical protection
+                        enhanced_response, catification_trigger = self.enhanced_memory.process_response(
+                            response=ai_response,
+                            persona_id=persona_id,
+                            user_prompt=user_message,
+                            user_id=user_id
                         )
-                        return result.get('success', False)
+                        
+                        return {
+                            'success': True,
+                            'catification_trigger': catification_trigger,
+                            'ethical_protection_active': True,
+                            'response': enhanced_response
+                        }
                     except Exception as e:
                         logger.warning(f"⚠️ Enhanced memory failed: {e}")
                 
-                # Fall back to basic storage
+                # Fall back to basic storage (without ethical protection)
                 if self.db_path:
                     try:
                         with sqlite3.connect(self.db_path) as conn:
@@ -112,7 +122,13 @@ class MemoryService:
                                 (user_id, user_message, ai_response, json.dumps(metadata or {}))
                             )
                             conn.commit()
-                            return True
+                            return {
+                                'success': True,
+                                'catification_trigger': None,
+                                'ethical_protection_active': False,
+                                'response': ai_response,
+                                'warning': 'No ethical protection - enhanced memory unavailable'
+                            }
                     except Exception as e:
                         logger.warning(f"⚠️ Database storage failed: {e}")
                 
@@ -131,11 +147,22 @@ class MemoryService:
                 if len(self.basic_storage[user_id]) > 100:
                     self.basic_storage[user_id] = self.basic_storage[user_id][-100:]
                 
-                return True
+                return {
+                    'success': True,
+                    'catification_trigger': None,
+                    'ethical_protection_active': False,
+                    'response': ai_response,
+                    'warning': 'No ethical protection - using basic storage'
+                }
                 
         except Exception as e:
             logger.error(f"❌ Failed to store conversation: {e}")
-            return False
+            return {
+                'success': False,
+                'catification_trigger': None,
+                'ethical_protection_active': False,
+                'error': str(e)
+            }
     
     def search_memories(self, query: str, limit: int = 10, user_id: str = "default") -> List[Dict]:
         """Search memories"""
@@ -257,21 +284,32 @@ class MemoryService:
             return []
     
     def get_memory_stats(self) -> Dict[str, Any]:
-        """Get memory system statistics"""
+        """Get memory system statistics including ethical AI metrics"""
         try:
             stats = {
                 'available': self.available,
                 'enhanced_available': self.enhanced_available,
-                'storage_type': 'in_memory'
+                'storage_type': 'in_memory',
+                'ethical_protection': {
+                    'active': self.enhanced_available and self.enhanced_memory and hasattr(self.enhanced_memory, 'sentiment_controller'),
+                    'sentiment_controller_available': False
+                }
             }
             
             if self.enhanced_available and self.enhanced_memory:
                 try:
-                    enhanced_stats = self.enhanced_memory.get_comprehensive_stats()
+                    # Get enhanced stats including ethical AI metrics
+                    enhanced_stats = self.enhanced_memory.get_memory_analytics()
                     stats.update(enhanced_stats)
+                    
+                    # Check for sentiment controller
+                    if hasattr(self.enhanced_memory, 'sentiment_controller') and self.enhanced_memory.sentiment_controller:
+                        stats['ethical_protection']['sentiment_controller_available'] = True
+                        stats['ethical_protection']['catification_stats'] = self.enhanced_memory.get_catification_stats()
+                    
                     return stats
-                except:
-                    pass
+                except Exception as e:
+                    logger.warning(f"⚠️ Enhanced stats failed: {e}")
             
             # Basic stats
             if self.db_path:
@@ -293,14 +331,67 @@ class MemoryService:
             logger.error(f"❌ Stats generation failed: {e}")
             return {'available': False, 'error': str(e)}
     
+    def get_catification_history(self, user_id: str = "default", limit: int = 10) -> List[Dict]:
+        """Get catification trigger history for user"""
+        try:
+            if self.enhanced_available and self.enhanced_memory:
+                catifications = self.enhanced_memory.memory.get('catification_history', [])
+                # Filter by user_id and return recent
+                user_cats = [c for c in catifications if c.get('user_id') == user_id]
+                return user_cats[-limit:]
+            return []
+        except Exception as e:
+            logger.error(f"❌ Failed to get catification history: {e}")
+            return []
+    
+    def get_ethical_protection_status(self) -> Dict[str, Any]:
+        """Get ethical AI protection status"""
+        try:
+            if not self.enhanced_available or not self.enhanced_memory:
+                return {
+                    'active': False,
+                    'reason': 'Enhanced memory manager not available',
+                    'protection_level': 'none'
+                }
+            
+            if not hasattr(self.enhanced_memory, 'sentiment_controller') or not self.enhanced_memory.sentiment_controller:
+                return {
+                    'active': False,
+                    'reason': 'Sentiment controller not initialized',
+                    'protection_level': 'basic'
+                }
+            
+            # Get full protection status
+            controller_stats = self.enhanced_memory.sentiment_controller.get_stats()
+            impact_report = self.enhanced_memory.sentiment_controller.get_ethical_impact_report()
+            
+            return {
+                'active': True,
+                'protection_level': 'full',
+                'controller_stats': controller_stats,
+                'impact_report': impact_report,
+                'catification_stats': self.enhanced_memory.get_catification_stats()
+            }
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to get protection status: {e}")
+            return {
+                'active': False,
+                'reason': f'Error: {str(e)}',
+                'protection_level': 'error'
+            }
+    
     def get_status(self) -> Dict[str, Any]:
-        """Get memory service status"""
-        return {
+        """Get memory service status including ethical protection"""
+        status = {
             'available': self.available,
             'enhanced_available': self.enhanced_available,
             'storage_type': 'database' if self.db_path else 'memory',
-            'total_users': len(self.basic_storage) if hasattr(self, 'basic_storage') else 0
+            'total_users': len(self.basic_storage) if hasattr(self, 'basic_storage') else 0,
+            'ethical_protection': self.get_ethical_protection_status()
         }
+        
+        return status
 
 # Global service instance
 _memory_service = None

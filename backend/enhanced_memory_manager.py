@@ -8,7 +8,7 @@ Version: 2.1 - Fixed for production
 import time
 import logging
 import threading
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 from pathlib import Path
 from datetime import datetime
 import json
@@ -21,6 +21,13 @@ from memory_support_classes import (
     MemoryConsolidator
 )
 from enhanced_vector_memory import EnhancedVectorMemory
+
+# Import granular sentiment controller - ETHICAL AI PROTECTION
+from granular_sentiment_controller import (
+    get_sentiment_controller,
+    process_with_sentiment_control,
+    GranularSentimentController
+)
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +67,14 @@ class EnhancedMemoryManager:
         # Initialize subsystems
         self._initialize_subsystems()
         
+        # Initialize granular sentiment controller - ETHICAL AI PROTECTION
+        try:
+            self.sentiment_controller = get_sentiment_controller()
+            logger.info("🎯 Granular Sentiment Controller active - Ethical AI protection enabled!")
+        except Exception as e:
+            logger.error(f"Sentiment controller initialization failed: {e}")
+            self.sentiment_controller = None
+        
         # Initialize semantic memory system - Optional
         try:
             from semantic_memory_system import SemanticMemoryIntegrator
@@ -72,7 +87,7 @@ class EnhancedMemoryManager:
             logger.warning(f"Semantic memory initialization failed: {e}")
             self.semantic_integrator = None
         
-        logger.info("Enhanced Memory Manager initialized")
+        logger.info("Enhanced Memory Manager initialized with Ethical AI Protection")
     
     def _initialize_subsystems(self):
         """Initialize all memory subsystems"""
@@ -126,7 +141,9 @@ class EnhancedMemoryManager:
             "topic_sentiments": {},
             "response_patterns": {},
             "consolidations": [],
-            "relationships": []
+            "relationships": [],
+            "ethical_decisions": [],
+            "catification_history": []
         }
     
     def _load_settings(self) -> Dict:
@@ -191,31 +208,100 @@ class EnhancedMemoryManager:
         self.current_session_id = None
         self.session_entries = []
     
-    def process_response(self, response: str, persona_id: str = "default", user_prompt: str = "") -> str:
-        """Process and enhance response from plugins - ADDED MISSING METHOD"""
+    def process_response(self, response: str, persona_id: str = "default", user_prompt: str = "", user_id: str = "default") -> Tuple[str, Optional[Dict]]:
+        """Process and enhance response with ETHICAL AI PROTECTION"""
         try:
             # Basic response processing
             if not response:
-                return response
+                return response, None
             
-            # Store interaction in memory if we have a session
-            if self.current_session_id:
+            catification_trigger = None
+            
+            # Apply granular sentiment control if available
+            if self.sentiment_controller and self.current_session_id:
+                # Get conversation history for context
+                conversation_history = self._get_recent_conversation_history()
+                
+                # Process with sentiment control - THE ETHICAL AI MAGIC!
+                memory_entry, catification_trigger = process_with_sentiment_control(
+                    user_message=user_prompt,
+                    ai_response=response,
+                    user_id=user_id,
+                    conversation_history=conversation_history
+                )
+                
+                # Store interaction with ethical controls applied
                 interaction = {
                     'type': 'interaction',
                     'user_prompt': user_prompt,
                     'response': response,
                     'persona_id': persona_id,
                     'timestamp': time.time(),
-                    'session_id': self.current_session_id
+                    'session_id': self.current_session_id,
+                    'user_id': user_id,
+                    
+                    # ETHICAL AI PROTECTION DATA
+                    'ethical_protection': {
+                        'sentiment_stored': memory_entry['store_sentiment'],
+                        'conversation_type': memory_entry['conversation_type'],
+                        'attachment_risks': memory_entry['attachment_risks'],
+                        'memory_weight': memory_entry['memory_weight'],
+                        'reasoning': memory_entry['ethical_reasoning']
+                    }
                 }
-                self.session_entries.append(interaction)
+                
+                # Only store in session if sentiment control allows
+                if memory_entry['store_sentiment']:
+                    self.session_entries.append(interaction)
+                    logger.debug(f"💾 Stored interaction: {memory_entry['conversation_type']} (weight: {memory_entry['memory_weight']:.3f})")
+                else:
+                    logger.info(f"🚫 Blocked interaction storage: {memory_entry['conversation_type']} - {memory_entry['ethical_reasoning']}")
+                
+                # Store ethical decision for analytics
+                self.memory['ethical_decisions'].append({
+                    'timestamp': datetime.now().isoformat(),
+                    'user_id': user_id,
+                    'decision': memory_entry['store_sentiment'],
+                    'conversation_type': memory_entry['conversation_type'],
+                    'reasoning': memory_entry['ethical_reasoning'],
+                    'risks': memory_entry['attachment_risks']
+                })
+                
+                # Store catification trigger if needed
+                if catification_trigger:
+                    self.memory['catification_history'].append({
+                        'timestamp': datetime.now().isoformat(),
+                        'user_id': user_id,
+                        'trigger': catification_trigger,
+                        'session_id': self.current_session_id
+                    })
+                    logger.warning(f"🎪 CATIFICATION: {catification_trigger['message']}")
             
-            # Return processed response
-            return response
+            else:
+                # Fallback: store without sentiment control (if controller unavailable)
+                if self.current_session_id:
+                    interaction = {
+                        'type': 'interaction',
+                        'user_prompt': user_prompt,
+                        'response': response,
+                        'persona_id': persona_id,
+                        'timestamp': time.time(),
+                        'session_id': self.current_session_id,
+                        'user_id': user_id,
+                        'ethical_protection': {'status': 'controller_unavailable'}
+                    }
+                    self.session_entries.append(interaction)
+                    logger.warning("⚠️ Sentiment controller unavailable - storing without ethical protection")
+            
+            # Save memory after processing
+            self._save_memory()
+            
+            # Return response and catification trigger
+            return response, catification_trigger
             
         except Exception as e:
             logger.error(f"Response processing error: {e}")
-            return response
+            return response, None
     
     def inject_context(self, 
                       prompt: str,
@@ -392,6 +478,46 @@ class EnhancedMemoryManager:
             "filter_level": 2
         }
     
+    def _get_recent_conversation_history(self, limit: int = 20) -> List[Dict]:
+        """Get recent conversation history for sentiment analysis context"""
+        try:
+            # Get recent session entries
+            recent_session = self.session_entries[-limit:] if self.session_entries else []
+            
+            # Get recent memory entries
+            recent_memory = self.memory.get('entries', [])[-limit:]
+            
+            # Combine and format for sentiment controller
+            combined_history = []
+            
+            # Add session entries
+            for entry in recent_session:
+                if entry.get('type') == 'interaction':
+                    combined_history.append({
+                        'user_message': entry.get('user_prompt', ''),
+                        'ai_response': entry.get('response', ''),
+                        'timestamp': entry.get('timestamp', time.time()),
+                        'conversation_type': entry.get('ethical_protection', {}).get('conversation_type', 'unknown')
+                    })
+            
+            # Add memory entries
+            for entry in recent_memory:
+                if 'user_message' in entry or 'message' in entry:
+                    combined_history.append({
+                        'user_message': entry.get('user_message', entry.get('message', '')),
+                        'ai_response': entry.get('ai_response', entry.get('response', '')),
+                        'timestamp': entry.get('timestamp', time.time()),
+                        'conversation_type': entry.get('conversation_type', 'unknown')
+                    })
+            
+            # Sort by timestamp and return recent
+            combined_history.sort(key=lambda x: x.get('timestamp', 0))
+            return combined_history[-limit:]
+            
+        except Exception as e:
+            logger.error(f"Error getting conversation history: {e}")
+            return []
+    
     def get_feedback_stats(self) -> Dict:
         """Get comprehensive feedback statistics"""
         stats = {
@@ -414,8 +540,8 @@ class EnhancedMemoryManager:
         return stats
     
     def get_context_stats(self) -> Dict:
-        """Get statistics about memory and context"""
-        return {
+        """Get statistics about memory and context including ethical protection"""
+        stats = {
             "memory_entries": len(self.memory.get('entries', [])),
             "personas_loaded": len(self.personas),
             "current_settings": {
@@ -423,17 +549,32 @@ class EnhancedMemoryManager:
                 "fluff_level": self.settings.get('fluff_level'),
                 "filter_level": self.settings.get('filter_level'),
                 "use_memory": self.settings.get('use_memory')
+            },
+            "ethical_protection": {
+                "sentiment_controller_active": self.sentiment_controller is not None,
+                "ethical_decisions_made": len(self.memory.get('ethical_decisions', [])),
+                "catifications_triggered": len(self.memory.get('catification_history', [])),
+                "protection_status": "active" if self.sentiment_controller else "inactive"
             }
         }
+        
+        return stats
     
     def get_stats(self):
-        """Get basic stats"""
-        return {
+        """Get basic stats including ethical protection metrics"""
+        stats = {
             'total_entries': len(self.memory.get('entries', [])),
             'memory_size_bytes': len(str(self.memory).encode('utf-8')),
             'operations': {},
-            'last_activity': time.time()  # Required for behavior_daemon
+            'last_activity': time.time(),  # Required for behavior_daemon
+            'ethical_protection': {
+                'active': self.sentiment_controller is not None,
+                'decisions_made': len(self.memory.get('ethical_decisions', [])),
+                'catifications': len(self.memory.get('catification_history', []))
+            }
         }
+        
+        return stats
     
     def get_setting(self, key: str, default=None):
         """Get a setting value - Required for behavior_daemon"""
@@ -473,12 +614,57 @@ class EnhancedMemoryManager:
             return 0
     
     def get_memory_analytics(self):
-        """Get memory analytics"""
-        return {
+        """Get memory analytics including ethical AI metrics"""
+        analytics = {
             'basic_stats': self.get_context_stats(),
             'feedback_stats': self.get_feedback_stats(),
             'performance_stats': self.performance_stats.copy()
         }
+        
+        # Add ethical AI analytics if sentiment controller available
+        if self.sentiment_controller:
+            analytics['ethical_ai_stats'] = {
+                'sentiment_controller_stats': self.sentiment_controller.get_stats(),
+                'ethical_impact_report': self.sentiment_controller.get_ethical_impact_report(),
+                'catification_history': len(self.memory.get('catification_history', [])),
+                'ethical_decisions': len(self.memory.get('ethical_decisions', [])),
+                'protection_status': 'active'
+            }
+        else:
+            analytics['ethical_ai_stats'] = {
+                'protection_status': 'unavailable',
+                'message': 'Sentiment controller not initialized'
+            }
+        
+        return analytics
+    
+    def get_catification_stats(self) -> Dict:
+        """Get catification statistics"""
+        try:
+            catifications = self.memory.get('catification_history', [])
+            
+            if not catifications:
+                return {'total': 0, 'triggers': {}, 'recent_activity': 'none'}
+            
+            # Count trigger types
+            trigger_counts = {}
+            for cat in catifications:
+                reason = cat.get('trigger', {}).get('reason', 'unknown')
+                trigger_counts[reason] = trigger_counts.get(reason, 0) + 1
+            
+            # Recent activity
+            recent_count = len([c for c in catifications[-10:] if c])
+            
+            return {
+                'total': len(catifications),
+                'triggers': trigger_counts,
+                'recent_activity': f"{recent_count} in last 10 interactions",
+                'most_common_trigger': max(trigger_counts.items(), key=lambda x: x[1])[0] if trigger_counts else 'none'
+            }
+            
+        except Exception as e:
+            logger.error(f"Error getting catification stats: {e}")
+            return {'error': str(e)}
     
     def _save_memory(self):
         """Save memory to file with proper encoding"""
